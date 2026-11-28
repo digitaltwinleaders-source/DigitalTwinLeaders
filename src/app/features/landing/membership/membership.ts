@@ -48,6 +48,12 @@ export class Membership implements OnInit {
   ];
 
   readonly frequentlyAskedQuestions: MembershipFaq[] = [
+    { question: 'Is this an accredited qualification?', answer: 'No. Practitioner Status is DTL\'s own recognition for completing the Planner. It is not accredited by any engineering, BIM or standards body, and we do not present it as one. What you walk away with is the planning package you built, a certificate, a badge on your listing, and a LinkedIn post about your work.' },
+    { question: 'Are the seniority levels earned, or just paid for?', answer: 'They follow membership years: Member in year one through Fellow from year four. They are a record of continued practice with DTL, not an assessment of your work, and we say so plainly rather than dressing them up. What shows your work is what you publish here and the Planner outputs you produce.' },
+    { question: 'How is DTL different from the Digital Twin Consortium?', answer: 'The Consortium is an organisational membership: companies join, pricing follows company revenue, and the work happens in working groups. DTL is for individual practitioners. You join yourself, you publish under your own name, and you are listed as a person rather than a logo. Plenty of practitioners belong to both.' },
+    { question: 'How new is DTL?', answer: 'DTL launched in 2026 as an independent, vendor-neutral community, with members across the Middle East, Africa, Europe, the Americas and Asia-Pacific. Joining at this stage means the founding rate and far more room to be seen; it also means a community that is still growing. The 14-day refund exists so you can judge it from the inside first.' },
+    { question: 'Does paying guarantee my article gets published?', answer: 'No. Every submission goes through editorial review and we edit it with you before anything is published. Membership gives you the route in and an editor; the review is what decides.' },
+    { question: 'What do I keep if I do not renew?', answer: 'The six Planner outputs and your certificate are yours to keep and use on your projects. The listing and badge are for current members: we can keep your page visible labelled as a former member, or remove it if you ask.' },
     { question: 'Can I publish or speak before finishing the Planner?', answer: 'Yes. Every member can submit articles, request an interview and apply to speak from day one. The Planner is included and earns Practitioner Status when you finish it.' },
     { question: 'Is DTL vendor-neutral?', answer: 'Yes. We keep the same distance from every platform and are tied to none. The method works with any product.' },
     { question: 'How long does the Planner take?', answer: 'Six chapters, about an hour a week, over about six weeks.' },
@@ -68,8 +74,51 @@ export class Membership implements OnInit {
     });
     this.seo.update({
       title: 'Membership',
-      description: 'Become a Digital Twin Leaders Council Member: publish articles, give written interviews, apply to speak at DTL events, and get the Digital Twin Project Planner included.',
+      description: 'Council Membership at Digital Twin Leaders: $299 a year, full refund within 14 days. Publish articles under your own name, get listed publicly as a practitioner, apply to speak, and plan a real project with the Digital Twin Project Planner.',
       url: '/membership',
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'FAQPage',
+            mainEntity: this.frequentlyAskedQuestions.map(faq => ({
+              '@type': 'Question',
+              name: faq.question,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: faq.answerLink
+                  ? `${faq.answer}${faq.answerLink.label}${faq.answerLink.suffix}`
+                  : faq.answer,
+              },
+            })),
+          },
+          {
+            '@type': 'Product',
+            name: 'DTL Council Membership',
+            brand: { '@type': 'Brand', name: 'Digital Twin Leaders' },
+            category: 'Professional membership',
+            description: 'Annual membership of Digital Twin Leaders, a vendor-neutral global community for digital twin practitioners. Includes a public member listing, editorial support to publish articles and written interviews, the option to apply to speak, and the six-week Digital Twin Project Planner.',
+            offers: [
+              {
+                '@type': 'Offer',
+                name: 'Council Membership (founding rate)',
+                price: '299',
+                priceCurrency: 'USD',
+                url: 'https://www.digitaltwinleaders.com/membership/',
+                availability: 'https://schema.org/InStock',
+              },
+              {
+                '@type': 'Offer',
+                name: 'Team Membership, three named people (founding rate)',
+                price: '699',
+                priceCurrency: 'USD',
+                url: 'https://www.digitaltwinleaders.com/membership/',
+                availability: 'https://schema.org/InStock',
+              },
+            ],
+          },
+        ],
+      },
     });
   }
 }
