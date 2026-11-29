@@ -25,14 +25,16 @@ async function generate() {
   const snapshot = await getDocs(q);
   const slugs = snapshot.docs.map(doc => doc.data()['slug']).filter(Boolean);
 
-  const staticRoutes = ['/', '/membership', '/blog', '/knowledge-hub', '/project-planner', '/terms', '/refund-policy', '/privacy'];
+  const staticRoutes = ['/', '/membership', '/council', '/knowledge-hub', '/project-planner', '/blog', '/terms', '/refund-policy', '/privacy'];
   const blogRoutes = slugs.map((slug: string) => `/blog/${slug}`);
   const allRoutes = [...staticRoutes, ...blogRoutes];
+  const lastmod = new Date().toISOString().slice(0, 10);
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${allRoutes.map(route => `  <url>
     <loc>${baseUrl}${route.endsWith('/') ? route : route + '/'}</loc>
+    <lastmod>${lastmod}</lastmod>
     <changefreq>${route === '/' ? 'weekly' : 'monthly'}</changefreq>
   </url>`).join('\n')}
 </urlset>`;
@@ -42,4 +44,7 @@ ${allRoutes.map(route => `  <url>
   console.log(`Sitemap generated with ${allRoutes.length} URLs`);
 }
 
-generate().catch(console.error);
+generate().catch((error) => {
+  console.error('Sitemap generation failed:', error);
+  process.exit(1);
+});

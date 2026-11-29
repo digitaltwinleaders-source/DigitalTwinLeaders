@@ -6,6 +6,7 @@ import { ImageService } from '../../../core/services/image.service';
 import { COUNCIL_REGIONS, CouncilMember, CouncilRegion } from '../../../core/models/council-member.model';
 import { nameInitial } from '../../../core/utils/utils';
 import { CouncilCardComponent } from './card/card';
+import { SeoService } from '../../../core/services/seo.service';
 
 const PAGE_SIZE = 12;
 
@@ -17,6 +18,7 @@ const PAGE_SIZE = 12;
   styleUrls: ['./council.scss']
 })
 export class CouncilComponent implements OnInit {
+  private seo = inject(SeoService);
   councilService = inject(CouncilService);
   imageService = inject(ImageService);
 
@@ -57,9 +59,64 @@ export class CouncilComponent implements OnInit {
   skeletons = [1, 2, 3, 4, 5, 6];
 
   ngOnInit() {
+    // Only the standalone /council page owns the document metadata. The same
+    // component is embedded on the home and membership pages with
+    // featuredOnly, and must not overwrite their tags.
+    if (!this.featuredOnly()) {
+      this.seo.update({
+        title: 'Council Members',
+        description: 'The practitioners listed in the Digital Twin Leaders Council: digital twin professionals from contractors, consultancies, government bodies and technology firms across the Middle East, Africa, Europe, the Americas and Asia-Pacific.',
+        url: '/council',
+        keywords: 'digital twin practitioners, digital twin professionals directory, digital twin community members, DTL Council',
+      });
+    }
+
     this.councilService.getMembers().subscribe({
-      next: (data) => { this.members.set(data); this.loading.set(false); },
+      next: (data) => {
+        this.members.set(data);
+        this.loading.set(false);
+        if (!this.featuredOnly()) this.publishDirectoryMarkup(data);
+      },
       error: () => this.loading.set(false)
+    });
+  }
+
+  // Names the directory and the people in it so answer engines can describe
+  // who is actually in this community instead of inferring it.
+  private publishDirectoryMarkup(members: CouncilMember[]): void {
+    this.seo.update({
+      title: 'Council Members',
+      description: 'The practitioners listed in the Digital Twin Leaders Council: digital twin professionals from contractors, consultancies, government bodies and technology firms across the Middle East, Africa, Europe, the Americas and Asia-Pacific.',
+      url: '/council',
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: 'Digital Twin Leaders Council Members',
+        description: 'Practitioners listed as members of Digital Twin Leaders, a vendor-neutral global community for digital twin practitioners.',
+        url: 'https://www.digitaltwinleaders.com/council/',
+        isPartOf: {
+          '@type': 'WebSite',
+          name: 'Digital Twin Leaders',
+          url: 'https://www.digitaltwinleaders.com',
+        },
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: members.length,
+          itemListElement: members.map((member, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            item: {
+              '@type': 'Person',
+              name: member.name,
+              ...(member.role ? { jobTitle: member.role } : {}),
+              ...(member.organization
+                ? { worksFor: { '@type': 'Organization', name: member.organization } }
+                : {}),
+              memberOf: { '@type': 'Organization', name: 'Digital Twin Leaders' },
+            },
+          })),
+        },
+      },
     });
   }
 

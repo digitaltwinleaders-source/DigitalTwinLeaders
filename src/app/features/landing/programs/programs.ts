@@ -11,13 +11,13 @@ export class Programs {
 cardList = [
     {
       title: 'Publish Your Articles',
-      description: 'Share what worked, what failed, and what you learned. DTL reviews and edits accepted articles, publishes them, and shares them through its channels.',
+      description: 'Share what worked, what failed, and what you learned. A DTL editor shapes your article with you, publishes it under your name, and shares it through DTL\'s channels.',
       icon: 'book',
       tags: ['Editorial support', 'Published on the DTL website', 'Shared on DTL channels']
     },
     {
       title: 'Speak at DTL Events',
-      description: 'Apply to speak at DTL events and webinars and share your project experience with practitioners around the world.',
+      description: 'Put yourself forward to speak at DTL events and webinars, and share your project experience with practitioners around the world.',
       icon: 'camera-video',
       tags: ['Events and webinars', 'Real project experience', 'Global audience']
     },
@@ -29,7 +29,7 @@ cardList = [
     },
     {
       title: 'Digital Twin Project Planner',
-      description: 'Included with membership: a six-week track that helps you turn your idea into a clear project plan, with Practitioner Status on completion.',
+      description: 'Included with membership: a six-week track that helps you turn your idea into a clear project plan, with DTPP Practitioner Status on completion.',
       icon: 'award',
       tags: ['Included with membership', 'Six weeks', 'Practitioner Status']
     }
