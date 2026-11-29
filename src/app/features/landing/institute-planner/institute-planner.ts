@@ -100,7 +100,7 @@ export class InstitutePlanner implements OnInit {
 
   certificates = [
     "DTPP Practitioner Status",
-    "A certificate of completion and a Practitioner badge",
+    "A certificate in your name and a DTPP Practitioner badge",
     "A congratulations post on the DTL LinkedIn page",
     "A complete Digital Twin planning package built throughout the track"
   ];
@@ -111,6 +111,41 @@ export class InstitutePlanner implements OnInit {
       description: 'A practical, hands-on track that helps practitioners structure, communicate, and plan Digital Twin initiatives using a framework inspired by ISO/IEC 30173.',
       url: '/project-planner',
       keywords: 'digital twin project planner, digital twin planning, ISO 30173, digital twin project plan, digital twin community',
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'Course',
+        name: 'Digital Twin Project Planner (DTPP)',
+        description: 'A six-week, self-paced track that helps practitioners structure, communicate and plan a digital twin initiative using a framework inspired by ISO/IEC 30173. Participants finish with a complete digital twin planning package.',
+        url: 'https://www.digitaltwinleaders.com/project-planner/',
+        inLanguage: 'en',
+        educationalLevel: 'Professional',
+        teaches: [
+          'Digital Twin Readiness Checklist',
+          'Communication Diagnostic Toolkit',
+          'Scope & Value Definition',
+          'Stakeholder Alignment Toolkit',
+          'Digital Twin 3-Stages Engine',
+          'Digital Twin Project Canvas',
+        ],
+        provider: {
+          '@type': 'Organization',
+          name: 'Digital Twin Leaders',
+          url: 'https://www.digitaltwinleaders.com',
+        },
+        hasCourseInstance: {
+          '@type': 'CourseInstance',
+          courseMode: 'online',
+          courseWorkload: 'PT6H',
+          inLanguage: 'en',
+        },
+        offers: {
+          '@type': 'Offer',
+          category: 'Included with DTL Council Membership',
+          price: '299',
+          priceCurrency: 'USD',
+          url: 'https://www.digitaltwinleaders.com/membership/',
+        },
+      },
     });
   }
 }

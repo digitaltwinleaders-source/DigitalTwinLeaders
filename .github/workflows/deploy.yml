@@ -42,7 +42,11 @@ jobs:
             echo "::error::The council directory built empty - Firebase was unreachable. Nothing was published."
             exit 1
           fi
-          echo "Council directory looks populated."
+          if [ ! -s dist/digital-twin-leaders/browser/sitemap.xml ]; then
+            echo "::error::sitemap.xml was not generated. Nothing was published."
+            exit 1
+          fi
+          echo "Council directory and sitemap look fine."
 
       - name: Publish to gh-pages
         run: |
