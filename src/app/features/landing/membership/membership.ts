@@ -56,8 +56,6 @@ export class Membership implements OnInit {
       name: 'Abdulrahman Ali Showaiter',
       role: 'Director of Cadastral Survey Directorate, Bahrain',
     },
-    // Islam's words come from his own public LinkedIn post rather than a quote
-    // given to DTL. Confirm with him before merging, or delete this entry.
     {
       text: 'I would encourage anyone interested in connecting technology with real operational outcomes to join Digital Twin Leaders. Digital twins are about more than creating a 3D model: they bring together people, processes, trusted data and connected systems.',
       name: 'Islam Khalil',
