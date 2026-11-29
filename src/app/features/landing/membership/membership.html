@@ -117,27 +117,28 @@
     </div>
 </section>
 
-<!-- PROOF SECTION - uncomment once real quotes are collected and permission confirmed.
-     Needed: 3 members, each with name, role, company, and one line on what they produced.
-     Priority: a mid-level practitioner (not a C-level title) so the quote matches the buyer.
 <section class="bg-white">
     <div class="container py-5 py-md-6">
-        <div class="max-w-3xl mx-auto text-center mb-5">
-            <p class="text-secondary mb-3 font-support fs-7">FROM MEMBERS</p>
-            <h2 class="fs-1 fw-bold mb-0">What members came out with</h2>
+        <div class="max-w-3xl mx-auto text-center mb-5" data-aos="fade-up">
+            <p class="text-secondary mb-3 font-support fs-7">IN THEIR WORDS</p>
+            <h2 class="fs-1 fw-bold mb-0">What members say</h2>
         </div>
-        <div class="row g-4">
-            <div class="col-md-4">
-                <article class="bg-monochrome-150 h-100 rounded-4 border border-1 p-4">
-                    <p class="fs-6 mb-3">[QUOTE]</p>
-                    <p class="fs-7 fw-bold mb-0">[NAME]</p>
-                    <p class="fs-8 text-monochrome-500 mb-0">[ROLE], [COMPANY]</p>
-                </article>
-            </div>
+        <div class="row g-4 max-w-5xl mx-auto">
+            @for (quote of memberQuotes; track quote.name; let quoteIndex = $index) {
+                <div class="col-md-6" data-aos="fade-up" [attr.data-aos-delay]="(quoteIndex % 2) * 100">
+                    <figure class="bg-monochrome-150 h-100 rounded-4 border border-1 p-4 p-md-5 mb-0">
+                        <i class="bi bi-quote text-secondary fs-2 d-block lh-1 mb-2" aria-hidden="true"></i>
+                        <blockquote class="fs-6 mb-4">{{ quote.text }}</blockquote>
+                        <figcaption>
+                            <p class="fs-7 fw-bold mb-0">{{ quote.name }}</p>
+                            <p class="fs-8 text-monochrome-500 mb-0">{{ quote.role }}</p>
+                        </figcaption>
+                    </figure>
+                </div>
+            }
         </div>
     </div>
 </section>
--->
 
 <section id="membership-plans" class="membership-plans container pt-5" aria-label="Membership plans">
     <div class="max-w-5xl mx-auto" data-aos="fade-up">

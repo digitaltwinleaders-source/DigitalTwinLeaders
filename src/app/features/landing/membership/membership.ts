@@ -40,6 +40,31 @@ export class Membership implements OnInit {
     { icon: 'linkedin', title: 'A welcome.', description: 'Once your profile is complete, DTL introduces you on its LinkedIn page.' },
   ];
 
+  readonly memberQuotes = [
+    {
+      text: 'Digital Twin Leaders made it easier for me to share my knowledge and learn from peers around the world. Contributing to the community helped me build my reputation and stand out in a competitive field.',
+      name: 'Mohamed Omar',
+      role: 'GIS Consultant, UAE',
+    },
+    {
+      text: 'A structured, practical path from a digital twin idea to a project that can be funded and delivered. Even with years of BIM/GIS experience, I found it a very valuable planning framework.',
+      name: 'Theodoros Kakardakos',
+      role: 'COO, Greece',
+    },
+    {
+      text: 'A great opportunity to move forward with digital twins, with tools ready to use.',
+      name: 'Abdulrahman Ali Showaiter',
+      role: 'Director of Cadastral Survey Directorate, Bahrain',
+    },
+    // Islam's words come from his own public LinkedIn post rather than a quote
+    // given to DTL. Confirm with him before merging, or delete this entry.
+    {
+      text: 'I would encourage anyone interested in connecting technology with real operational outcomes to join Digital Twin Leaders. Digital twins are about more than creating a 3D model: they bring together people, processes, trusted data and connected systems.',
+      name: 'Islam Khalil',
+      role: 'DTPP Practitioner, Egypt',
+    },
+  ];
+
   readonly seniorityLevels = [
     { name: 'Member', year: 'Year 1' },
     { name: 'Senior Member', year: 'Year 2' },
