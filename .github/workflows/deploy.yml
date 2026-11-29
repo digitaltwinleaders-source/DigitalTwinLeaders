@@ -1,0 +1,56 @@
+name: Build and publish the website
+
+# Publishes automatically whenever main changes, and can also be run by hand
+# from the Actions tab. The build runs on GitHub's machines, so nothing needs
+# to be installed locally.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # @angular/fire 19 declares a peer range that stops at Angular 19 while
+      # the project is on 21, so a plain install fails.
+      - run: npm install --legacy-peer-deps
+
+      - run: npm run build
+
+      # The council directory and the blog are fetched from Firebase while the
+      # pages are prerendered. If that fetch fails the pages still build, but
+      # they ship an empty directory that search engines and AI assistants read
+      # as a dead site. Fail here rather than publish that.
+      - name: Check the council directory was fetched
+        run: |
+          page=dist/digital-twin-leaders/browser/council/index.html
+          if grep -q "Council information coming soon" "$page"; then
+            echo "::error::The council directory built empty - Firebase was unreachable. Nothing was published."
+            exit 1
+          fi
+          echo "Council directory looks populated."
+
+      - name: Publish to gh-pages
+        run: |
+          cd dist/digital-twin-leaders/browser
+          test -f CNAME || { echo "::error::CNAME is missing - publishing would drop the custom domain."; exit 1; }
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Publish ${GITHUB_SHA::7}"
+          git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages
