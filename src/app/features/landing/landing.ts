@@ -31,7 +31,7 @@ export class Landing implements OnInit {
         url: 'https://www.digitaltwinleaders.com',
         logo: 'https://www.digitaltwinleaders.com/assets/logo.png',
         description: 'A global professional community where digital twin professionals make their mark by sharing what they have learned, connecting with peers, and growing their standing in the field.',
-        sameAs: [], // TODO: add the DTL LinkedIn company page URL here
+        sameAs: ['https://www.linkedin.com/company/digitaltwinleaders'],
       },
     });
   }
