@@ -24,10 +24,17 @@ async function generate() {
   const q = query(collection(db, 'blogs'), where('status', '==', 'published'));
   const snapshot = await getDocs(q);
   const slugs = snapshot.docs.map(doc => doc.data()['slug']).filter(Boolean);
+  const councilSnapshot = await getDocs(collection(db, 'council'));
+  const councilSlugs = councilSnapshot.docs
+    .map(doc => {
+      const slug = doc.data()['slug'];
+      return typeof slug === 'string' && slug.length > 0 ? slug : doc.id;
+    });
 
-  const staticRoutes = ['/', '/membership', '/council', '/knowledge-hub', '/project-planner', '/blog', '/terms', '/refund-policy', '/privacy'];
+  const staticRoutes = ['/', '/membership', '/blog', '/council', '/knowledge-hub', '/project-planner', '/terms', '/refund-policy', '/privacy'];
   const blogRoutes = slugs.map((slug: string) => `/blog/${slug}`);
-  const allRoutes = [...staticRoutes, ...blogRoutes];
+  const councilRoutes = councilSlugs.map(slug => `/council/${slug}`);
+  const allRoutes = [...staticRoutes, ...blogRoutes, ...councilRoutes];
   const lastmod = new Date().toISOString().slice(0, 10);
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>

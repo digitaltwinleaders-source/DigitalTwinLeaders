@@ -1,6 +1,6 @@
 import { Injectable, inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import {
   Firestore,
   collection,
@@ -8,12 +8,15 @@ import {
   doc,
   addDoc,
   updateDoc,
+  deleteField,
   deleteDoc,
   query,
+  where,
   orderBy,
+  getDocs,
   Timestamp
 } from '@angular/fire/firestore';
-import { Observable, map } from 'rxjs';
+import { Observable, firstValueFrom, map } from 'rxjs';
 import { COUNCIL_REGIONS, CouncilMember } from '../models/council-member.model';
 import { environment } from '../../../environments/environment';
 
@@ -42,10 +45,55 @@ export class CouncilService {
     );
   }
 
+  async getMemberBySlug(slug: string): Promise<CouncilMember | null> {
+    if (isPlatformBrowser(this.platformId)) {
+      const members = await firstValueFrom(this.getMembers());
+      return members.find(member => member.slug === slug || member.id === slug) || null;
+    }
+
+    const url = `https://firestore.googleapis.com/v1/projects/${environment.firebase.projectId}/databases/(default)/documents:runQuery`;
+    const results = await firstValueFrom(this.http.post<{
+      document?: {
+        name: string;
+        fields?: Record<string, Record<string, unknown>>;
+      };
+    }[]>(url, {
+      structuredQuery: {
+        from: [{ collectionId: this.COLLECTION }],
+        where: {
+          fieldFilter: {
+            field: { fieldPath: 'slug' },
+            op: 'EQUAL',
+            value: { stringValue: slug }
+          }
+        },
+        limit: 1
+      }
+    }));
+    const document = results.find(result => result.document)?.document;
+    if (document) return this.mapFirestoreDoc(document);
+
+    try {
+      const legacyDocument = await firstValueFrom(
+        this.http.get<{
+          name: string;
+          fields?: Record<string, Record<string, unknown>>;
+        }>(`https://firestore.googleapis.com/v1/projects/${environment.firebase.projectId}/databases/(default)/documents/${this.COLLECTION}/${slug}`)
+      );
+      return this.mapFirestoreDoc(legacyDocument);
+    } catch (error) {
+      if (error instanceof HttpErrorResponse && error.status === 404) return null;
+      throw error;
+    }
+  }
+
   async addMember(member: Omit<CouncilMember, 'id'>): Promise<void> {
     const ref = collection(this.firestore, this.COLLECTION);
+    const fields = Object.fromEntries(
+      Object.entries(member).filter(([, value]) => value !== undefined)
+    );
     await addDoc(ref, {
-      ...member,
+      ...fields,
       createdAt: Timestamp.now(),
       updatedAt: Timestamp.now()
     });
@@ -53,10 +101,27 @@ export class CouncilService {
 
   async updateMember(id: string, data: Partial<CouncilMember>): Promise<void> {
     const ref = doc(this.firestore, `${this.COLLECTION}/${id}`);
+    const fields = Object.fromEntries(
+      Object.entries(data).filter(([, value]) => value !== undefined)
+    );
+    if (Object.prototype.hasOwnProperty.call(data, 'region') && data.region === undefined) {
+      await updateDoc(ref, {
+        ...fields,
+        region: deleteField(),
+        updatedAt: Timestamp.now()
+      });
+      return;
+    }
     await updateDoc(ref, {
-      ...data,
+      ...fields,
       updatedAt: Timestamp.now()
     });
+  }
+
+  async slugExists(slug: string, excludeId?: string): Promise<boolean> {
+    const ref = collection(this.firestore, this.COLLECTION);
+    const snap = await getDocs(query(ref, where('slug', '==', slug)));
+    return snap.docs.some(member => member.id !== excludeId);
   }
 
   async deleteMember(id: string): Promise<void> {
@@ -77,9 +142,11 @@ export class CouncilService {
     return {
       id,
       name: fields.name?.stringValue ?? '',
+      slug: fields.slug?.stringValue,
       role: fields.role?.stringValue ?? '',
       region: COUNCIL_REGIONS.find(region => region === fields.region?.stringValue),
       practitioner: fields.practitioner?.booleanValue ?? false,
+      dtph: Number(fields.dtph?.integerValue ?? fields.dtph?.doubleValue ?? 0),
       country: fields.country?.stringValue,
       countryName: fields.countryName?.stringValue,
       bio: fields.bio?.stringValue,

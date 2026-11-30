@@ -1,0 +1,113 @@
+<section class="py-3 py-lg-4">
+    <div class="container">
+        <a routerLink="/council" class="profile-back d-inline-flex align-items-center gap-2 mb-4">
+            <span aria-hidden="true">←</span> DTL Council
+        </a>
+        <br>
+
+        @if (member(); as profile) {
+            <div class="d-flex flex-column flex-md-row align-items-center align-items-md-start justify-content-between gap-4" [class.has-contributions]="contributions().length > 0">
+                <article class="profile-card mx-md-auto">
+                    <div class="profile-accent"></div>
+                    <div class="profile-content">
+                        <div class="profile-photo-wrap">
+                            @if (photoUrl()) {
+                                <img [src]="photoUrl()" [alt]="profile.name" class="profile-photo">
+                            } @else {
+                                <div class="profile-photo profile-initials" aria-hidden="true">
+                                    {{ nameInitial(profile.name) }}
+                                </div>
+                            }
+                            @if (profile.linkedInUrl) {
+                                <a [href]="profile.linkedInUrl" target="_blank" title="LinkedIn Profile" class="bg-white d-flex justify-content-center align-items-center position-absolute" [ngStyle]="{width: '20px', height: '20px', bottom: 0, right: 0}">
+                                    <i class="bi bi-linkedin fs-2 text-secondary"></i>
+                                </a>
+                            }
+                        </div>
+
+                        <div class="profile-details gap-2">
+                            <h1 class="profile-name">{{ profile.name }}</h1>
+                            @if (profile.role) {
+                                <p class="profile-role">{{ profile.role }}</p>
+                            }
+                            @if (profile.practitioner) {
+                                <span class="practitioner-badge m-0">
+                                    <i class="bi bi-patch-check-fill" aria-hidden="true"></i>
+                                    DTPP Practitioner
+                                </span>
+                            }
+                            @if (profile.organization) {
+                                <p class="profile-meta m-0">{{ profile.organization }}</p>
+                            }
+                            @if (profile.countryName || profile.country) {
+                                <p class="profile-meta profile-country m-0">
+                                    @if (profile.country) {
+                                        <span class="flag flag-{{ profile.country }} me-1" aria-hidden="true"></span>
+                                    }
+                                    {{ profile.countryName || profile.country }}
+                                </p>
+                            }
+                        </div>
+
+                        @if (profile.dtph || profile.bio) {
+                            <hr class="profile-divider m-0">
+                        }
+
+                        @if ((profile.dtph ?? 0) > 0) {
+                            <div>
+                                <p class="text-primary fw-bold fs-3 lh-1 mb-1">{{ profile.dtph }}</p>
+                                <p class="text-monochrome-400 text-uppercase fs-8 m-0">Digital Twin Practice Hours</p>
+                            </div>
+                        }
+
+                        @if (profile.bio) {
+                            <p class="profile-bio">{{ profile.bio }}</p>
+                        }
+
+                        <div class="profile-actions">
+                            <a class="btn btn-outline-primary btn-sm" [href]="linkedInShareUrl()" target="_blank" rel="noopener noreferrer" (click)="prepareLinkedInShare()">
+                                <i class="bi bi-linkedin me-1" aria-hidden="true"></i>Share on LinkedIn
+                            </a>
+                            <button type="button" class="btn btn-secondary text-white btn-sm" (click)="downloadImage()">
+                                <i class="bi bi-download me-1" aria-hidden="true"></i>Download as Image
+                            </button>
+                        </div>
+                    </div>
+                    <button
+                        type="button"
+                        class="council-card-share"
+                        (click)="copyLink()"
+                        [attr.aria-label]="'Copy profile link for ' + profile.name"
+                        title="Copy profile link"
+                    >
+                        <i class="bi bi-link-45deg fs-4" aria-hidden="true"></i>
+                    </button>
+                </article>
+
+                @if (contributions().length) {
+                    <aside class="contributions" aria-labelledby="contributions-heading">
+                        <div class="bg-white p-3 rounded-2 border">
+                            <h2 id="contributions-heading" class="field-label fw-normal mb-2">Contributions</h2>
+                            <ul class="recent-list">
+                                @for (blog of contributions(); track blog.id) {
+                                    <li>
+                                        <a [routerLink]="['/blog', blog.slug]" class="recent-item">
+                                            <p class="recent-title text-break">{{ blog.title }}</p>
+                                            <p class="recent-date">{{ formatDate(blog.createdAt) }}</p>
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    </aside>
+                }
+            </div>
+        } @else {
+            <div class="profile-not-found bg-white border rounded-3 mx-auto text-center p-5">
+                <h1 class="fs-3 fw-bold text-primary">Council member not found</h1>
+                <p class="text-monochrome-500 mb-4">This profile may have moved or is no longer available.</p>
+                <a routerLink="/council" class="btn btn-primary">← DTL Council</a>
+            </div>
+        }
+    </div>
+</section>

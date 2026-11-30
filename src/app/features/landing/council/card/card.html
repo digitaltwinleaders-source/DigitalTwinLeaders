@@ -1,29 +1,58 @@
-<div class="card align-items-center gap-3 text-center" (mouseenter)="hoveredId.set(member().id!)" (mouseleave)="hoveredId.set(null)">
-    <div class="position-relative flex-shrink-0" style="width: 88px; height: 88px;">
-        @if (imageService.getDisplayUrl(member())) {
-            <img
-            [src]="imageService.getDisplayUrl(member())"
-            [alt]="member().name"
-            class="rounded-circle w-100 h-100 object-fit-cover position-relative"
-            />
-        } @else {
-            <div class="d-flex align-items-center justify-content-center bg-monochrome-200 text-secondary fw-bold rounded-circle fs-5 w-100 h-100">
-                {{nameInitial(member())}}
-            </div>
-        }
-        <div class="photo-ring"></div>
-        @if (member().linkedInUrl && member().id === hoveredId()) {
-            <a [href]="member().linkedInUrl" target="_blank" title="LinkedIn Profile" class="bg-white d-flex justify-content-center align-items-center position-absolute" [ngStyle]="{width: '20px', height: '20px', bottom: 0, right: 0}">
-                <i class="bi bi-linkedin fs-3 text-secondary"></i>
-            </a>
-        }
-    </div>
-    <div class="d-flex flex-column gap-1">
-        <h3 class="fs-6 fw-bold text-primary m-0">{{ member().name }}</h3>
-        <p class="fs-7 text-secondary m-0">{{ member().role }}</p>
-        <p class="fs-8 text-monochrome-500 mb-0 mt-2">{{ member().organization }}</p>
-        @if (member().countryName) {
-            <p class="fs-8 text-monochrome-500 mb-0 mt-2"><span class="flag flag-{{member().country!}} me-1" [title]="member().countryName"></span>{{ member().countryName }}</p>
-        }
-    </div>
+<div class="council-card-wrap h-100" (mouseenter)="hoveredId.set(member().id!)" (mouseleave)="hoveredId.set(null)">
+    <a
+        [routerLink]="['/council', profileSlug()]"
+        class="card council-member-card align-items-center gap-3 text-center h-100 text-decoration-none"
+        [attr.aria-label]="'View profile for ' + member().name"
+    >
+        <div class="position-relative flex-shrink-0" style="width: 88px; height: 88px;">
+            @if (imageService.getDisplayUrl(member())) {
+                <img
+                    [src]="imageService.getDisplayUrl(member())"
+                    [alt]="member().name"
+                    class="rounded-circle w-100 h-100 object-fit-cover position-relative"
+                />
+            } @else {
+                <div class="d-flex align-items-center justify-content-center bg-monochrome-200 text-secondary fw-bold rounded-circle fs-5 w-100 h-100">
+                    {{ nameInitial(member()) }}
+                </div>
+            }
+            <div class="photo-ring"></div>
+            @if (member().linkedInUrl && member().id === hoveredId()) {
+                <a [href]="member().linkedInUrl" target="_blank" rel="noopener noreferrer" title="LinkedIn Profile" (click)="$event.stopPropagation()" class="bg-white d-flex justify-content-center align-items-center position-absolute" [ngStyle]="{width: '20px', height: '20px', bottom: 0, right: 0, zIndex: 1}">
+                    <i class="bi bi-linkedin fs-3 text-secondary"></i>
+                </a>
+            }
+        </div>
+        <div class="d-flex flex-column gap-2">
+            <h3 class="fs-6 fw-bold text-primary m-0">{{ member().name }}</h3>
+            <p class="fs-7 text-secondary m-0">{{ member().role }}</p>
+            @if (member().practitioner) {
+                <span class="badge d-flex rounded-pill bg-primary align-self-center">
+                    <i class="bi bi-patch-check-fill text-secondary-200 me-1" aria-hidden="true"></i>
+                    <span>Practitioner</span>
+                </span>
+            }
+            @if ((member().dtph ?? 0) > 0) {
+                <p class="fs-8 text-monochrome-500 mb-0"><span class="fw-bold">{{ member().dtph }}</span> DTPH</p>
+            }
+            @if(member().organization) {
+                <p class="fs-8 text-monochrome-500 mb-0">{{ member().organization }}</p>
+            }
+            @if (member().countryName) {
+                <p class="fs-8 text-monochrome-500 mb-0">
+                    <span class="flag flag-{{ member().country! }} me-1" [title]="member().countryName"></span>
+                    {{ member().countryName }}
+                </p>
+            }
+        </div>
+    </a>
+    <button
+        type="button"
+        class="council-card-share"
+        (click)="copyProfileLink()"
+        [attr.aria-label]="'Copy profile link for ' + member().name"
+        title="Copy profile link"
+    >
+        <i class="bi bi-link-45deg fs-4" aria-hidden="true"></i>
+    </button>
 </div>

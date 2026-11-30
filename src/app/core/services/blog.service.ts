@@ -124,6 +124,55 @@ export class BlogService {
     );
   }
 
+  getPublishedByAuthorId(memberId: string, memberName: string): Observable<Blog[]> {
+    if (!isPlatformBrowser(this.platformId)) {
+      const url = `https://firestore.googleapis.com/v1/projects/${environment.firebase.projectId}/databases/(default)/documents:runQuery`;
+      return this.http.post<{
+        document?: {
+          name: string;
+          fields?: Record<string, Record<string, unknown>>;
+        };
+      }[]>(url, {
+        structuredQuery: {
+          from: [{ collectionId: this.COLLECTION }],
+          where: {
+            fieldFilter: {
+              field: { fieldPath: 'status' },
+              op: 'EQUAL',
+              value: { stringValue: 'published' }
+            }
+          }
+        }
+      }).pipe(map(results => results.flatMap(result => {
+        const document = result.document;
+        if (!document) return [];
+        const data = Object.fromEntries(
+          Object.entries(document.fields || {}).map(([key, value]) => [
+            key,
+            this.decodeFirestoreValue(value)
+          ])
+        );
+        const id = document.name.split('/').pop() || '';
+        const blog = { id, ...data } as Blog;
+        return blog.authorIds?.includes(memberId) || this.hasLegacyAuthor(blog, memberName)
+          ? [blog]
+          : [];
+      })));
+    }
+
+    const ref = collection(this.firestore, this.COLLECTION);
+    const q = query(
+      ref,
+      where('status', '==', 'published'),
+      orderBy('createdAt', 'desc')
+    );
+    return (collectionData(q, { idField: 'id' }) as Observable<Blog[]>).pipe(
+      map(blogs => blogs.filter(blog =>
+        blog.authorIds?.includes(memberId) || this.hasLegacyAuthor(blog, memberName)
+      ))
+    );
+  }
+
   async getPublishedPage(
     lastDoc?: QueryDocumentSnapshot,
     category?: string,
@@ -230,7 +279,19 @@ export class BlogService {
     if ('booleanValue' in value) return value['booleanValue'];
     if ('timestampValue' in value) return new Date(value['timestampValue'] as string);
     if ('nullValue' in value) return null;
+    if ('arrayValue' in value) {
+      const arrayValue = value['arrayValue'] as { values?: Record<string, unknown>[] };
+      return (arrayValue.values || []).map(item => this.decodeFirestoreValue(item));
+    }
     return undefined;
+  }
+
+  private hasLegacyAuthor(blog: Blog, memberName: string): boolean {
+    return blog.authorIds === undefined
+      && blog.guestAuthor === undefined
+      && Boolean(blog.author?.split(',').some(name =>
+        name.trim().toLowerCase() === memberName.trim().toLowerCase()
+      ));
   }
 
   async getAdjacentBlogs(createdAt: any): Promise<{ prev: Blog | null; next: Blog | null }> {

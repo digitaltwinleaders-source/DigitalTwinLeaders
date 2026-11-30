@@ -1,14 +1,37 @@
 import { inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { ResolveFn, Routes } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
 import { adminGuard } from './core/guards/admin.guard';
-import { Blog } from './core/models/blog.model';
+import type { Blog } from './core/models/blog.model';
+import type { CouncilMember } from './core/models/council-member.model';
 import { BlogService } from './core/services/blog.service';
+import { CouncilService } from './core/services/council.service';
 
 const blogResolver: ResolveFn<Blog | null> = route => {
     const slug = route.paramMap.get('slug');
     if (!slug || isPlatformBrowser(inject(PLATFORM_ID))) return null;
     return inject(BlogService).getBlogBySlug(slug);
+};
+
+export interface CouncilProfileData {
+    member: CouncilMember;
+    contributions: Blog[];
+}
+
+const councilProfileResolver: ResolveFn<CouncilProfileData | null> = async route => {
+    const slug = route.paramMap.get('slug');
+    if (!slug) return null;
+
+    const councilService = inject(CouncilService);
+    const blogService = inject(BlogService);
+    const member = await councilService.getMemberBySlug(slug);
+    if (!member) return null;
+
+    const contributions = member.id
+        ? await firstValueFrom(blogService.getPublishedByAuthorId(member.id, member.name))
+        : [];
+    return { member, contributions };
 };
 
 export const routes: Routes = [
@@ -79,6 +102,13 @@ export const routes: Routes = [
                 path: 'membership',
                 loadComponent: () =>
                     import('./features/landing/membership/membership').then(m => m.Membership)
+            },
+            {
+                path: 'council/:slug',
+                resolve: { profile: councilProfileResolver },
+                loadComponent: () =>
+                    import('./features/landing/council/profile/council-profile')
+                        .then(m => m.CouncilProfileComponent)
             },
             {
                 path: 'council',

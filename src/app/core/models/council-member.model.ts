@@ -12,9 +12,11 @@ export type CouncilRegion = typeof COUNCIL_REGIONS[number];
 export interface CouncilMember {
   id?: string;
   name: string;
+  slug?: string;
   role: string;
   region?: CouncilRegion;
   practitioner?: boolean;
+  dtph?: number;
   country?: string;
   countryName?: string;
   bio?: string;
