@@ -36,6 +36,13 @@ export class CouncilProfileComponent {
     const slug = member?.slug || member?.id;
     return slug ? `https://www.digitaltwinleaders.com/council/${slug}/` : '';
   });
+  profileCardUrl = computed(() => {
+    const member = this.member();
+    const slug = member?.slug || member?.id;
+    return slug
+      ? `https://www.digitaltwinleaders.com/assets/council-profile-cards/${encodeURIComponent(slug)}.png`
+      : '';
+  });
   linkedInShareUrl = computed(() =>
     `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(this.profileUrl())}`
   );
@@ -106,7 +113,7 @@ export class CouncilProfileComponent {
     this.seo.update({
       title: `${member.name}, DTL Council Member`,
       description,
-      image: this.photoUrl() || undefined,
+      image: this.profileCardUrl() || this.photoUrl() || undefined,
       url,
       type: 'profile',
       jsonLd: {

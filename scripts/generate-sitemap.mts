@@ -3,6 +3,10 @@ import { collection, getDocs, getFirestore, query, where } from 'firebase/firest
 import { writeFileSync } from 'fs';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
+import {
+  generateCouncilProfileCards,
+  getCouncilProfileSlug
+} from './generate-council-profile-cards.mts';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -25,11 +29,21 @@ async function generate() {
   const snapshot = await getDocs(q);
   const slugs = snapshot.docs.map(doc => doc.data()['slug']).filter(Boolean);
   const councilSnapshot = await getDocs(collection(db, 'council'));
-  const councilSlugs = councilSnapshot.docs
-    .map(doc => {
-      const slug = doc.data()['slug'];
-      return typeof slug === 'string' && slug.length > 0 ? slug : doc.id;
-    });
+  const councilMembers = councilSnapshot.docs.map(doc => ({
+    id: doc.id,
+    slug: doc.data()['slug'],
+    name: doc.data()['name'],
+    role: doc.data()['role'],
+    organization: doc.data()['organization'],
+    country: doc.data()['country'],
+    countryName: doc.data()['countryName'],
+    practitioner: doc.data()['practitioner'],
+    dtph: doc.data()['dtph'],
+    photoBase64: doc.data()['photoBase64'],
+    imageUrl: doc.data()['imageUrl']
+  }));
+  const councilSlugs = councilMembers.map(getCouncilProfileSlug);
+  await generateCouncilProfileCards(councilMembers);
 
   const staticRoutes = ['/', '/membership', '/blog', '/council', '/knowledge-hub', '/project-planner', '/terms', '/refund-policy', '/privacy'];
   const blogRoutes = slugs.map((slug: string) => `/blog/${slug}`);
@@ -52,6 +66,6 @@ ${allRoutes.map(route => `  <url>
 }
 
 generate().catch((error) => {
-  console.error('Sitemap generation failed:', error);
+  console.error('Static build asset generation failed:', error);
   process.exit(1);
 });
