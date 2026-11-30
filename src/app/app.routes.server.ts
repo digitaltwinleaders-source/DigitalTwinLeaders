@@ -14,6 +14,14 @@ export const serverRoutes: ServerRoute[] = [
     },
   },
   {
+    path: 'council/:slug',
+    renderMode: RenderMode.Prerender,
+    async getPrerenderParams() {
+      const { getCouncilSlugs } = await import('./core/utils/prerender-routes');
+      return getCouncilSlugs();
+    },
+  },
+  {
     path: '**',
     renderMode: RenderMode.Prerender,
   },

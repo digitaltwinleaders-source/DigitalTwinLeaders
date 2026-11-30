@@ -92,103 +92,145 @@
             />
             </div>
 
-            <div class="mb-3">
-            <label class="field-label" for="name">Full name <span class="text-danger">*</span></label>
-            <input id="name" type="text" class="form-control" [(ngModel)]="form.name" placeholder="e.g. Dr. Jane Doe" />
-            </div>
-
-            <div class="mb-3">
-            <label class="field-label" for="role">Role / Title <span class="text-danger">*</span></label>
-            <input id="role" type="text" class="form-control" [(ngModel)]="form.role" placeholder="e.g. Head of Innovation" />
-            </div>
-
-            <div class="mb-3">
-            <label class="field-label" for="region">Region <span class="text-monochrome-300">(optional)</span></label>
-            <select id="region" class="form-control" [(ngModel)]="form.region" name="region">
-                <option [ngValue]="undefined">Select region</option>
-                @for (region of regions; track region) {
-                    <option [ngValue]="region">{{ region }}</option>
-                }
-            </select>
-            </div>
-
-            <div class="mb-3">
-            <label class="field-label" for="country">Country <span class="text-danger">*</span></label>
-            <div class="position-relative" [class.open]="dropdownOpen()">
-
-                <!-- Trigger input -->
-                <div class="position-relative d-flex align-items-center" (click)="dropdownOpen.set(true)">
-                <input
-                    id="country"
-                    type="text"
-                    class="form-control cursor-pointer"
-                    [(ngModel)]="countrySearch"
-                    name="countrySearch"
-                    placeholder="Search country…"
-                    (input)="onCountrySearch(countrySearch)"
-                    (focus)="dropdownOpen.set(true)"
-                    autocomplete="off"
-                />
-                @if (form.country) {
-                    <i class="bi bi-x-lg fs-7 position-absolute end-0 cursor-pointer pe-2" (click)="$event.stopPropagation(); clearCountry()"></i>
-                } @else {
-                    <i class="bi bi-chevron-down fs-7 position-absolute end-0 cursor-pointer pe-2"></i>
-                }
-                </div>
-
-                <!-- Dropdown list -->
-                @if (dropdownOpen()) {
-                <div class="country-list-backdrop" (click)="dropdownOpen.set(false)"></div>
-                <ul class="country-list">
-                    @if (filteredCountries().length === 0) {
-                    <li class="fs-7 p-2 text-center">No countries found</li>
-                    }
-                    @for (country of filteredCountries(); track country.code) {
-                    <li
-                        class="country-option d-flex align-items-center justify-content-between gap-2 px-3 py-2 cursor-pointer"
-                        [class.selected]="form.country === country.code"
-                        (click)="onCountrySelect(country)"
-                    >
-                        <span class="flag flag-{{country.code}}"></span>
-                        <span class="flex-grow-1 fs-7">{{ country.name }}</span>
-                        @if (form.country === country.code) {
-                            <i class="bi bi-check-lg fs-5 text-primary"></i>
-                        }
-                    </li>
-                    }
-                </ul>
-                }
-            </div>
-            </div>
-
-            <div class="mb-3">
-            <label class="field-label" for="organization">Organization <span class="text-monochrome-300">(optional)</span></label>
-            <input id="organization" type="text" class="form-control" [(ngModel)]="form.organization" placeholder="e.g. Energy Sector" />
-            </div>
-
-            <div class="mb-3">
-            <label class="field-label" for="linkedInUrl">LinkedIn Profile <span class="text-monochrome-300">(optional)</span></label>
-            <input id="linkedInUrl" type="text" class="form-control" [(ngModel)]="form.linkedInUrl" placeholder="e.g. https://www.linkedin.com/in/jane-doe" />
-            </div>
-
-            <div class="mb-3">
-            <label class="field-label" for="order">Display order <span class="text-danger">*</span></label>
-            <input id="order" type="number" class="form-control" [(ngModel)]="form.order" min="1" />
-            </div>
-
-            <div class="form-check">
-                <input id="featured" class="form-check-input" type="checkbox" [(ngModel)]="form.featured" />
-                <label class="form-check-label" for="featured">Featured member</label>
-            </div>
-
-            <div class="form-check mb-3">
-                <input id="practitioner" class="form-check-input" type="checkbox" [(ngModel)]="form.practitioner" />
-                <label class="form-check-label" for="practitioner">Practitioner</label>
-            </div>
-
             @if (formError()) {
             <div class="alert alert-danger">{{ formError() }}</div>
             }
+
+            <div class="row g-3">
+                <div class="col-12">
+                <label class="field-label" for="name">Full name <span class="text-danger">*</span></label>
+                <input id="name" type="text" class="form-control" [ngModel]="form.name" (ngModelChange)="onNameChange($event)" placeholder="e.g. Dr. Jane Doe" />
+                </div>
+
+                <div class="col-md-6">
+                <label class="field-label" for="role">Role / Title <span class="text-danger">*</span></label>
+                <input id="role" type="text" class="form-control" [(ngModel)]="form.role" placeholder="e.g. Head of Innovation" />
+                </div>
+
+                <div class="col-md-6">
+                <label class="field-label" for="organization">Organization <span class="text-monochrome-300">(optional)</span></label>
+                <input id="organization" type="text" class="form-control" [(ngModel)]="form.organization" placeholder="e.g. Energy Sector" />
+                </div>
+
+                <div class="col-md-6">
+                <label class="field-label" for="country">Country <span class="text-danger">*</span></label>
+                <div class="position-relative" [class.open]="dropdownOpen()">
+    
+                    <!-- Trigger input -->
+                    <div class="position-relative d-flex align-items-center" (click)="dropdownOpen.set(true)">
+                    <input
+                        id="country"
+                        type="text"
+                        class="form-control cursor-pointer"
+                        [(ngModel)]="countrySearch"
+                        name="countrySearch"
+                        placeholder="Search country…"
+                        (input)="onCountrySearch(countrySearch)"
+                        (focus)="dropdownOpen.set(true)"
+                        autocomplete="off"
+                    />
+                    @if (form.country) {
+                        <i class="bi bi-x-lg fs-7 position-absolute end-0 cursor-pointer pe-2" (click)="$event.stopPropagation(); clearCountry()"></i>
+                    } @else {
+                        <i class="bi bi-chevron-down fs-7 position-absolute end-0 cursor-pointer pe-2"></i>
+                    }
+                    </div>
+    
+                    <!-- Dropdown list -->
+                    @if (dropdownOpen()) {
+                    <div class="country-list-backdrop" (click)="dropdownOpen.set(false)"></div>
+                    <ul class="country-list">
+                        @if (filteredCountries().length === 0) {
+                        <li class="fs-7 p-2 text-center">No countries found</li>
+                        }
+                        @for (country of filteredCountries(); track country.code) {
+                        <li
+                            class="country-option d-flex align-items-center justify-content-between gap-2 px-3 py-2 cursor-pointer"
+                            [class.selected]="form.country === country.code"
+                            (click)="onCountrySelect(country)"
+                        >
+                            <span class="flag flag-{{country.code}}"></span>
+                            <span class="flex-grow-1 fs-7">{{ country.name }}</span>
+                            @if (form.country === country.code) {
+                                <i class="bi bi-check-lg fs-5 text-primary"></i>
+                            }
+                        </li>
+                        }
+                    </ul>
+                    }
+                </div>
+                </div>
+    
+                <div class="col-md-6">
+                <label class="field-label" for="region">Region <span class="text-monochrome-300">(optional)</span></label>
+                <select id="region" class="form-control" [(ngModel)]="form.region" name="region">
+                    <option [ngValue]="undefined">Select region</option>
+                    @for (region of regions; track region) {
+                        <option [ngValue]="region">{{ region }}</option>
+                    }
+                </select>
+                </div>
+
+                <div class="col-12">
+                <label class="field-label" for="bio">Biography <span class="text-monochrome-300">(optional)</span></label>
+                <textarea id="bio" class="form-control" [(ngModel)]="form.bio" rows="5" [maxlength]="bioMaxLength" placeholder="Add a short professional biography"></textarea>
+                @if (!isBioValid()) {
+                    <small class="text-danger">Biography must be 250 characters or fewer.</small>
+                }
+                </div>
+
+                <div class="col-12">
+                    <label class="field-label" for="dtph">Digital Twin Practice Hours (DTPH) <span class="text-monochrome-300">(optional)</span></label>
+                    <input
+                        id="dtph"
+                        type="number"
+                        class="form-control"
+                        [class.is-invalid]="!isDtphValid()"
+                        [ngModel]="form.dtph ?? null"
+                        (ngModelChange)="onDtphChange($event)"
+                        min="0"
+                        step="any"
+                        placeholder="e.g. 100"
+                    />
+                    @if (!isDtphValid()) {
+                        <small class="d-block text-danger">Practice hours must be zero or greater.</small>
+                    }
+                </div>
+    
+                <div class="col-12">
+                <label class="field-label" for="linkedInUrl">LinkedIn Profile <span class="text-monochrome-300">(optional)</span></label>
+                <input id="linkedInUrl" type="text" class="form-control" [(ngModel)]="form.linkedInUrl" placeholder="e.g. https://www.linkedin.com/in/jane-doe" />
+                </div>
+
+                <div class="col-12">
+                <label class="field-label" for="slug">Slug <span class="text-danger">*</span></label>
+                <input id="slug" type="text" class="form-control" [class.is-invalid]="form.slug && !isSlugValid()" [ngModel]="form.slug" (ngModelChange)="onSlugChange($event)" placeholder="dr-jane-doe" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" required />
+                @if (form.slug && !isSlugValid()) {
+                    <small class="text-danger">Use lowercase letters and numbers separated by single hyphens.</small>
+                }
+                <p class="mb-0"><small class="text-monochrome-400">Profile URL: /council/{{ form.slug || 'member-slug' }}</small></p>
+                </div>
+    
+                <div class="col-12">
+                <label class="field-label" for="order">Display Order <span class="text-danger">*</span></label>
+                <input id="order" type="number" class="form-control" [(ngModel)]="form.order" min="1" />
+                </div>
+    
+                <div class="col-12">
+                    <div class="form-check">
+                        <input id="featured" class="form-check-input" type="checkbox" [(ngModel)]="form.featured" />
+                        <label class="form-check-label" for="featured">Featured Member</label>
+                    </div>
+                </div>
+    
+                <div class="col-12">
+                    <div class="form-check">
+                        <input id="practitioner" class="form-check-input" type="checkbox" [ngModel]="form.practitioner" (ngModelChange)="onPractitionerChange($event)" />
+                        <label class="form-check-label" for="practitioner">Practitioner</label>
+                    </div>
+                </div>
+            </div>
+
         </div>
 
         <div class="drawer-footer">

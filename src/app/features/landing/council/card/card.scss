@@ -1,4 +1,15 @@
-.card:hover {
+.council-card-wrap {
+    position: relative;
+}
+
+.council-member-card {
+    cursor: pointer;
+    color: inherit;
+    transition: box-shadow .25s, transform .25s;
+}
+
+.council-member-card:hover,
+.council-member-card:focus-visible {
     box-shadow: 0 8px 32px rgba(0, 0, 99, .12);
     transform: translateY(-4px);
 }
@@ -6,12 +17,39 @@
 .photo-ring {
     position: absolute;
     inset: -4px;
-    border-radius: 50%;
     border: 2px solid #0075f0;
+    border-radius: 50%;
     opacity: 0;
     transition: opacity .25s;
 }
 
-.card:hover .photo-ring {
+.council-member-card:hover .photo-ring,
+.council-member-card:focus-visible .photo-ring {
+    opacity: 1;
+}
+
+.council-card-share {
+    position: absolute;
+    top: .5rem;
+    right: .5rem;
+    z-index: 1;
+    display: flex;
+    width: 2rem;
+    height: 2rem;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--bs-primary-400);
+    cursor: pointer;
+    opacity: .7;
+    transition: background-color .2s, color .2s, opacity .2s;
+}
+
+.council-card-share:hover,
+.council-card-share:focus-visible {
+    background: var(--bs-secondary-400);
+    color: var(--bs-primary-100);
     opacity: 1;
 }
