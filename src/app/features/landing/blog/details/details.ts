@@ -1,11 +1,14 @@
-import { Component, inject, signal, OnInit, PLATFORM_ID, SecurityContext } from '@angular/core';
+import { Component, computed, DestroyRef, inject, signal, OnInit, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { BlogService } from '../../../../core/services/blog.service';
 import { Blog } from '../../../../core/models/blog.model';
 import { SeoService } from '../../../../core/services/seo.service';
-
+import { CouncilMember } from '../../../../core/models/council-member.model';
+import { CouncilService } from '../../../../core/services/council.service';
+import { ImageService } from '../../../../core/services/image.service';
 
 @Component({
   selector: 'app-blog-detail',
@@ -20,11 +23,53 @@ export class BlogDetailComponent implements OnInit {
   private sanitizer = inject(DomSanitizer);
   private seo = inject(SeoService);
   private platformId = inject(PLATFORM_ID);
+  private councilService = inject(CouncilService);
+  private imageService = inject(ImageService);
+  private destroyRef = inject(DestroyRef);
 
   blog = signal<Blog | null>(null);
   loading = signal(true);
   prevPost = signal<Blog | null>(null);
   nextPost = signal<Blog | null>(null);
+  private councilMembers = signal<CouncilMember[]>([]);
+  authors = computed(() => {
+    const blog = this.blog();
+    if (!blog) return [];
+
+    const members = this.councilMembers();
+    const profileMembers = members.filter(member =>
+      blog.authorIds === undefined || Boolean(member.id && blog.authorIds.includes(member.id))
+    );
+    const names = (blog.author || '').split(',').map(name => name.trim()).filter(Boolean);
+    const guestAuthor = blog.guestAuthor?.trim();
+
+    if (!names.length) {
+      names.push(...profileMembers.map(member => member.name).filter(Boolean));
+    }
+    if (guestAuthor && !names.some(name => name.toLowerCase() === guestAuthor.toLowerCase())) {
+      names.push(guestAuthor);
+    }
+    const guestAuthorIndex = guestAuthor
+      ? names.map(name => name.toLowerCase()).lastIndexOf(guestAuthor.toLowerCase())
+      : -1;
+
+    return names.map((name, index) => {
+      const member = index === guestAuthorIndex
+        ? undefined
+        : profileMembers.find(candidate =>
+            candidate.name.trim().toLowerCase() === name.toLowerCase()
+          );
+      return {
+        name,
+        profileSlug: member?.slug || member?.id || '',
+        photoUrl: member ? this.imageService.getDisplayUrl(member) : ''
+      };
+    });
+  });
+  singleAuthorPhoto = computed(() => {
+    const authors = this.authors();
+    return authors.length === 1 ? authors[0].photoUrl : '';
+  });
 
   safeContent = () => {
     const content = this.blog()?.content || '';
@@ -33,6 +78,11 @@ export class BlogDetailComponent implements OnInit {
   };
 
   ngOnInit() {
+    this.councilService.getMembers().pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: members => this.councilMembers.set(members),
+      error: error => console.error('Failed to load council profiles for blog authors:', error)
+    });
+
     this.route.paramMap.subscribe(params => {
       const blog = this.route.snapshot.data['blog'] as Blog | null;
       if (blog) {
@@ -128,13 +178,6 @@ export class BlogDetailComponent implements OnInit {
   }
 
   hasDisplayAuthor(): boolean {
-    const blog = this.blog();
-    if (!blog) return false;
-
-    if (blog.authorIds !== undefined || blog.guestAuthor !== undefined) {
-      return !!blog.authorIds?.some(Boolean) || !!blog.guestAuthor?.trim();
-    }
-
-    return !!blog.author?.trim();
+    return this.authors().length > 0;
   }
 }

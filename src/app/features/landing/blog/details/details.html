@@ -37,25 +37,38 @@
             <!-- Main article -->
             <article class="article flex-grow-1 w-100 w-md-auto">
 
-                <div class="bg-white p-5 rounded-2 border">
+                <div class="bg-white p-3 p-md-4 p-lg-5 rounded-2 border">
                     @if (blog()!.category) {
                         <span class="badge rounded-pill py-1 px-2 fw-normal bg-secondary bg-opacity-10 text-secondary mb-3">
                             {{ blog()!.category }}
                         </span>
                     }
 
-                    <h1 class="fs-1 fw-bold text-primary mb-4">{{ blog()!.title }}</h1>
+                    <h1 class="fs-2 fs-md-1 fw-bold text-primary mb-4">{{ blog()!.title }}</h1>
 
                     <div class="d-flex align-items-center gap-3 mb-4 pb-3 border-bottom" aria-label="Article information">
                         @if (hasDisplayAuthor()) {
                             <div class="author-avatar" aria-hidden="true">
-                                <i class="bi bi-person fs-4"></i>
+                                @if (singleAuthorPhoto()) {
+                                    <img [src]="singleAuthorPhoto()" alt="" class="w-100 h-100 rounded-circle object-fit-cover">
+                                } @else {
+                                    <i class="bi bi-person fs-4"></i>
+                                }
                             </div>
                         }
                         <div class="flex-grow-1">
                             @if (hasDisplayAuthor()) {
                                 <div class="d-flex align-items-center flex-wrap gap-2">
-                                    <span class="fs-7 fw-semibold text-dark text-break">{{ blog()!.author }}</span>
+                                    <span class="fs-7 fw-semibold text-dark text-break">
+                                        @for (author of authors(); track $index; let last = $last) {
+                                            @if (author.profileSlug) {
+                                                <a [routerLink]="['/council', author.profileSlug]" class="text-primary text-decoration-underline">{{ author.name }}</a>
+                                            } @else {
+                                                {{ author.name }}
+                                            }
+                                            @if (!last) {, }
+                                        }
+                                    </span>
                                     @if (blog()!.guestInterviewed && blog()!.guestAuthor) {
                                         <span class="badge rounded-pill py-1 px-2 fw-normal bg-secondary bg-opacity-10 text-secondary">
                                             Interview
