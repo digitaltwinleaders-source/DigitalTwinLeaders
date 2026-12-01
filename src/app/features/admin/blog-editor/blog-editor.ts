@@ -220,7 +220,7 @@ export class AdminBlogEditorComponent implements OnInit {
   }
 
   onContentChanged(event: { editor: Jodit }) {
-    const readTime = this.blogService.calculateReadTime(event.editor.text);
+    const readTime = this.blogService.calculateReadTime(event.editor.value);
     this.form.patchValue({ readTime }, { emitEvent: false });
     this.contentControl.markAsTouched();
     this.contentControl.updateValueAndValidity();

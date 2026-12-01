@@ -321,9 +321,12 @@ export class BlogService {
   }
 
   calculateReadTime(content: string): number {
-    const text = content.replace(/<[^>]+>/g, '');
-    const words = text.trim().split(/\s+/).length;
-    return Math.max(1, Math.ceil(words / 200));
+    const text = content
+      .replace(/<(style|script)[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&nbsp;/g, ' ');
+    const words = text.trim().split(/\s+/).filter(Boolean).length;
+    return Math.max(1, Math.round(words / 230));
   }
 
   getCoverUrl(blog: Partial<Blog>): string {
