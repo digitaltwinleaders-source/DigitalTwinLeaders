@@ -1,3 +1,4 @@
+import { Subscribe } from '../../../../shared/components/subscribe/subscribe';
 import { Component, computed, DestroyRef, inject, signal, OnInit, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -13,7 +14,7 @@ import { ImageService } from '../../../../core/services/image.service';
 @Component({
   selector: 'app-blog-detail',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, Subscribe],
   templateUrl: './details.html',
   styleUrls: ['./details.scss']
 })
