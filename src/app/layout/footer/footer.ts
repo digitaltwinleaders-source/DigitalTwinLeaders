@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { AnalyticsService } from '../../core/services/analytics.service';
 import { RouterLink } from '@angular/router';
 import { SocialMediaLinks } from '../../shared/components/social-media/social-media';
 
@@ -7,4 +8,6 @@ import { SocialMediaLinks } from '../../shared/components/social-media/social-me
   imports: [RouterLink, SocialMediaLinks],
   templateUrl: './footer.html'
 })
-export class Footer {}
+export class Footer {
+  protected analytics = inject(AnalyticsService);
+}
