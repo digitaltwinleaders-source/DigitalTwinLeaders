@@ -22,6 +22,7 @@ export class Subscribe {
   alertData = signal<AlertData | null>(null);
   subscribeButtonText = input<string>('Join Our Network');
   buttonClass = input<string>('btn-secondary text-monochrome-100');
+  justify = input<string>('center');
   private mailchimp = inject(Mailchimp);
 
   subscribe() {

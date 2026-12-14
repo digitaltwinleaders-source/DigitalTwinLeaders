@@ -22,7 +22,7 @@ export const MEMBER_QUOTES: MemberQuote[] = [
   },
   {
     text: 'A structured, practical path from a digital twin idea to a project that can be funded and delivered. Even with years of BIM/GIS experience, I found it a very valuable planning framework.',
-    name: 'Theodoros Kakardakos',
+    name: 'Theo Kakardakos',
     role: 'COO, Greece',
   },
   {
@@ -31,9 +31,9 @@ export const MEMBER_QUOTES: MemberQuote[] = [
     role: 'Director of Cadastral Survey Directorate, Bahrain',
   },
   {
-    text: 'I would encourage anyone interested in connecting technology with real operational outcomes to join Digital Twin Leaders. Digital twins are about more than creating a 3D model: they bring together people, processes, trusted data and connected systems.',
-    name: 'Islam Khalil',
-    role: 'DTPP Practitioner, Egypt',
+    text: 'It gave me a structured way to plan, starting with the real-world entity, the scope and, above all, the decision the twin is meant to support.',
+    name: 'Rafaela Tiengo',
+    role: 'Co-founder & COO, Portugal',
   },
 ];
 
