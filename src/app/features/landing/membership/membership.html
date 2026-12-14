@@ -28,7 +28,7 @@
         </div>
         <div class="row g-4">
             @for (benefit of memberBenefits; track benefit.title; let benefitIndex = $index) {
-                <div class="col-md-6" [class.col-lg-4]="benefitIndex < 3" [class.col-lg-6]="benefitIndex >= 3" data-aos="fade-up" [attr.data-aos-delay]="(benefitIndex % 3) * 100">
+                <div class="col-md-6" [class.col-lg-4]="benefitIndex < 3" [class.col-lg-6]="benefitIndex >= 3" [class.offset-md-3]="$last" [class.offset-lg-0]="$last" data-aos="fade-up" [attr.data-aos-delay]="(benefitIndex % 3) * 100">
                     <article class="bg-white h-100 rounded-4 border border-1 shadow-sm p-4 p-md-5">
                         <div class="bg-secondary-300 bg-opacity-25 rounded-3 p-3 d-inline-flex mb-4">
                             <i class="bi bi-{{ benefit.icon }} text-secondary fs-4" aria-hidden="true"></i>

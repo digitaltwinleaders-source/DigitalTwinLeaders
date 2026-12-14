@@ -47,8 +47,8 @@
          <div class="container mx-auto" data-aos="fade-up">
              <h2 class="text-center fs-1 fw-bold">Track Details</h2>
              <div class="row mt-5">
-                 @for (card of programDetails; track $index) {
-                     <div class="col-md-6 col-lg-equal mb-4">
+                 @for (card of programDetails; track $index; let last = $last) {
+                     <div class="col-md-6 col-lg-equal mb-4" [class.offset-md-3]="last" [class.offset-lg-0]="last">
                          <div class="bg-white h-100 rounded-4 border border-1 shadow-sm p-4">
                              <div class="bg-secondary-300 bg-opacity-25 rounded-3 d-flex justify-content-center align-items-center mb-3 mx-auto" [ngStyle]="{width: '48px', height: '48px'}">
                                  <i class="bi bi-{{ card.icon }} text-secondary text-center fs-4"></i>
