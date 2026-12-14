@@ -1,20 +1,26 @@
-<section id="faq" class="bg-monochrome-300 bg-opacity-10">
+<section id="faq">
     <div class="container py-5">
-        <div class="max-w-3xl my-4">
-            <h2 class="fs-1 fw-bold mb-4">Before you join</h2>
-            @for (item of faqs; track item.question; let first = $first) {
-                <details class="bg-white rounded-3 border p-3 mb-3" [open]="first">
-                    <summary class="fw-bold text-primary cursor-pointer">{{ item.question }}</summary>
-                    <p class="fs-7 text-monochrome-500 mt-3 mb-0">
-                        @if (item.answerLink; as answerLink) {
-                            {{ item.answer }}<a [routerLink]="answerLink.route">{{ answerLink.label }}</a>{{ answerLink.suffix }}
-                        } @else {
-                            {{ item.answer }}
-                        }
-                    </p>
-                </details>
-            }
-            <a routerLink="/membership" fragment="faq" class="fs-6">More questions on the membership page</a>
+        <div class="row my-4">
+            <div class="col-lg-4 mb-4">
+                <h2 class="fs-1 fw-bold">Before you join</h2>
+            </div>
+            <div class="col-lg-8">
+                @for (item of faqs; track item.question; let first = $first) {
+                    <details class="border-top py-3" [open]="first">
+                        <summary class="fw-bold text-primary cursor-pointer">{{ item.question }}</summary>
+                        <p class="fs-7 text-monochrome-500 mt-3 mb-0">
+                            @if (item.answerLink; as answerLink) {
+                                {{ item.answer }}<a [routerLink]="answerLink.route">{{ answerLink.label }}</a>{{ answerLink.suffix }}
+                            } @else {
+                                {{ item.answer }}
+                            }
+                        </p>
+                    </details>
+                }
+                <div class="border-top pt-3">
+                    <a routerLink="/membership" fragment="faq" class="fs-6">More questions on the membership page</a>
+                </div>
+            </div>
         </div>
     </div>
 </section>

@@ -1,27 +1,19 @@
 <section id="knowledge-hub">
     <div class="container py-5">
-        <div class="my-5 max-w-3xl">
-            <h2 class="display-3 mb-4 fw-bold">Learning included with membership</h2>
-            <p class="fs-6 fs-md-5 mb-0">Council Membership includes the DTL Knowledge Hub, where members follow vendor-neutral tracks at their own pace.</p>
-        </div>
-
-        <div class="bg-white rounded-4 border border-1 shadow-sm p-4 p-md-5 max-w-4xl mb-5">
-            <h3 class="display-5 mb-3 fw-bold">Digital Twin Project Planner</h3>
-            <p class="fs-6 fs-md-5 mb-4">A six-week track inspired by ISO/IEC 30173 that helps you turn your idea into a clear project plan, covering scope, value, stakeholders, and architecture. About an hour a week.</p>
-
-            <div class="row">
-                @for (item of list; track item) {
-                    <div class="col-md-6 mb-3">
-                        <div class="d-flex gap-2">
-                            <i class="bi bi-check-lg text-secondary fs-5 flex-shrink-0" aria-hidden="true"></i>
-                            <p class="fs-6 fw-bold m-0">{{item}}</p>
-                        </div>
-                    </div>
-                }
+        <div class="row my-5 g-5">
+            <div class="col-lg-6">
+                <h2 class="display-3 mb-4 fw-bold">Learning included with membership</h2>
+                <p class="fs-6 fs-md-5 mb-4">Council Membership includes the DTL Knowledge Hub, where members follow vendor-neutral tracks at their own pace.</p>
+                <a routerLink="/project-planner" class="fs-6">See the Planner</a>
             </div>
-            <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
-                <a class="btn btn-secondary text-monochrome-100" routerLink="/membership" fragment="membership-plans">Join as a founding member</a>
-                <a routerLink="/project-planner">See the Planner</a>
+            <div class="col-lg-6">
+                <h3 class="fs-3 fw-bold mb-3">Digital Twin Project Planner</h3>
+                <p class="mb-4">A six-week track inspired by ISO/IEC 30173 that helps you turn your idea into a clear project plan, covering scope, value, stakeholders, and architecture. About an hour a week.</p>
+                <ul class="list-unstyled mb-0">
+                    @for (item of list; track item) {
+                        <li class="border-top py-3 fw-bold">{{ item }}</li>
+                    }
+                </ul>
             </div>
         </div>
     </div>

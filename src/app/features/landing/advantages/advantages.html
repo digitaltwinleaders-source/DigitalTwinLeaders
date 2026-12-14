@@ -1,11 +1,10 @@
-<section id="advantages" class="bg-monochrome-300 bg-opacity-10 border-top border-bottom">
+<section id="advantages" class="border-top border-bottom">
     <div class="container py-4">
-        <h2 class="fs-5 fw-bold my-4">How DTL works</h2>
-        <div class="row mt-3">
+        <div class="row my-3">
             @for (card of cardList; track card.title) {
-                <div class="col-6 col-md-3 mb-4">
-                    <h3 class="fs-7 fw-bold mb-2">{{ card.title }}</h3>
-                    <p class="m-0 fs-8">{{ card.body }}</p>
+                <div class="col-6 col-md-3 mb-3 mb-md-0">
+                    <h2 class="fs-6 fw-bold mb-1">{{ card.title }}</h2>
+                    <p class="m-0 fs-7">{{ card.body }}</p>
                 </div>
             }
         </div>

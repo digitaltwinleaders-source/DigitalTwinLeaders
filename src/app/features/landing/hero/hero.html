@@ -1,21 +1,19 @@
-<section id="hero" class="vh-100-h bg-primary d-flex flex-column justify-content-center align-items-center text-center gap-4 position-relative"
-    style="background: linear-gradient(rgba(0, 0, 99, 0.45), rgba(0, 0, 99, 0.75)), url('assets/image-2.jpg'); background-size: cover; background-position: center;">
-    <div class="max-w-4xl mx-auto">
-        <div class="container pt-3 pt-md-0">
-            <app-pill-badge text="Global Professional Community"></app-pill-badge>
-            <h1 class="display-1 text-monochrome-100 fw-bold my-3">Your expertise helps build digital twins. Make it count.</h1>
-            <p class="fs-5 fs-md-4 text-monochrome-100 text-opacity-75 mb-4">A vendor-neutral community for the specialists who build, feed and run digital twins, from BIM, GIS, IoT and data to project delivery. Publish what you've learned, get listed publicly, and plan your next project in six weeks.</p>
-            <a class="btn btn-secondary text-monochrome-100 shadow mb-3" routerLink="/membership" fragment="membership-plans">Join as a founding member, $299/year</a>
-            <div class="d-inline-flex align-items-center justify-content-center flex-wrap gap-1 mb-5">
-                <app-pill-badge text="Founding rate: first 50 members" [background]="false"></app-pill-badge>
-                <app-pill-badge text="Full refund within 14 days" [background]="false"></app-pill-badge>
-                <app-pill-badge text="Vendor-neutral" [background]="false"></app-pill-badge>
+<section id="hero" class="bg-primary text-monochrome-100">
+    <div class="container py-5">
+        <div class="row pt-5 pb-4 pb-md-5">
+            <div class="col-lg-9 col-xl-8">
+                <h1 class="display-2 fw-bold text-monochrome-100 mb-4">Your expertise helps build digital twins. Make it count.</h1>
+                <p class="fs-5 text-monochrome-100 text-opacity-75 mb-4">A vendor-neutral community for the specialists who build, feed and run digital twins, from BIM, GIS, IoT and data to project delivery. Publish what you've learned, get listed publicly, and plan your next project in six weeks.</p>
+                <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+                    <a class="btn btn-secondary btn-lg text-monochrome-100" routerLink="/membership" fragment="membership-plans">Join as a founding member, $299/year</a>
+                    <a class="text-monochrome-100 text-decoration-underline" routerLink="/membership">See what's included</a>
+                </div>
+                <p class="fs-7 text-monochrome-100 text-opacity-75 mb-5">Founding rate for the first 50 members. Full refund within 14 days.</p>
+                <div class="border-top border-primary-200 pt-4 max-w-xl">
+                    <p class="text-monochrome-100 text-opacity-75 fs-7 mb-2">Not ready to join? Get the Digital Twin Readiness Checklist, free.</p>
+                    <app-subscribe subscribeButtonText="Send me the checklist" buttonClass="border text-monochrome-100 bg-monochrome-200 bg-opacity-15 hover-bg-opacity-25"/>
+                </div>
             </div>
-            <p class="text-monochrome-100 text-opacity-75 fs-7 mb-2">Not ready to join? Get the Digital Twin Readiness Checklist, free.</p>
-            <app-subscribe subscribeButtonText="Send me the checklist" buttonClass="border text-monochrome-100 bg-monochrome-200 bg-opacity-15 hover-bg-opacity-25"/>
-            <div class="mb-5"></div>
         </div>
     </div>
-
-    <div class="position-absolute bottom-0 left-0 w-100" [ngStyle]="{height: '128px', background: 'linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, #ffffff 100%)'}"></div>
 </section>
