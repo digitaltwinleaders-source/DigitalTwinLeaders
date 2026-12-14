@@ -31,7 +31,7 @@ export const MEMBER_QUOTES: MemberQuote[] = [
     role: 'Director of Cadastral Survey Directorate, Bahrain',
   },
   {
-    text: 'It gave me a structured way to plan, starting with the real-world entity, the scope and, above all, the decision the twin is meant to support.',
+    text: 'To any practitioner considering DTL, I would say: go for it, and bring a real project with you.',
     name: 'Rafaela Tiengo',
     role: 'Co-founder & COO, Portugal',
   },
