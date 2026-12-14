@@ -1,6 +1,7 @@
 import { Component, CUSTOM_ELEMENTS_SCHEMA, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SeoService } from '../../../core/services/seo.service';
+import { MemberPhoto } from '../../../shared/components/member-photo/member-photo';
 import { PillBadge } from '../../../shared/components/pill-badge/pill-badge';
 import { CouncilService } from '../../../core/services/council.service';
 import { ImageService } from '../../../core/services/image.service';
@@ -14,7 +15,7 @@ import { MEMBER_QUOTES, MEMBERSHIP_FAQS, MembershipFaq } from '../../../core/dat
   templateUrl: './membership.html',
   styleUrls: ['./membership.scss'],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  imports: [PillBadge, RouterLink, CouncilCardComponent],
+  imports: [PillBadge, RouterLink, CouncilCardComponent, MemberPhoto],
 })
 export class Membership implements OnInit {
   private seo = inject(SeoService);

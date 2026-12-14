@@ -1,3 +1,4 @@
+import { MemberPhoto } from '../../../shared/components/member-photo/member-photo';
 import { NgStyle } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -6,7 +7,7 @@ import { SeoService } from '../../../core/services/seo.service';
 @Component({
   selector: 'app-institute-planner',
   templateUrl: './institute-planner.html',
-  imports: [NgStyle, RouterLink],
+  imports: [NgStyle, RouterLink, MemberPhoto],
 })
 export class InstitutePlanner implements OnInit {
   private seo = inject(SeoService);

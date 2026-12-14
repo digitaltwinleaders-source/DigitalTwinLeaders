@@ -128,9 +128,12 @@
                     <figure class="bg-monochrome-150 h-100 rounded-4 border border-1 p-4 p-md-5 mb-0">
                         <i class="bi bi-quote text-secondary fs-2 d-block lh-1 mb-2" aria-hidden="true"></i>
                         <blockquote class="fs-6 mb-4">{{ quote.text }}</blockquote>
-                        <figcaption>
-                            <p class="fs-7 fw-bold mb-0">{{ quote.name }}</p>
-                            <p class="fs-8 text-monochrome-500 mb-0">{{ quote.role }}</p>
+                        <figcaption class="d-flex align-items-center gap-3">
+                            <app-member-photo [name]="quote.name"/>
+                            <span>
+                                <span class="d-block fs-7 fw-bold">{{ quote.name }}</span>
+                                <span class="d-block fs-8 text-monochrome-500">{{ quote.role }}</span>
+                            </span>
                         </figcaption>
                     </figure>
                 </div>
