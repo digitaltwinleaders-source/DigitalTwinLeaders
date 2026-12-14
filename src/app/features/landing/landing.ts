@@ -1,8 +1,8 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { Hero } from './hero/hero';
-import { About } from "./about/about";
+import { Proof } from './proof/proof';
+import { HomeFaq } from './home-faq/home-faq';
 import { Programs } from './programs/programs';
-import { Values } from './values/values';
 import { Join } from "./join/join";
 import { Community } from './community/community';
 import { Advantages } from './advantages/advantages';
@@ -13,7 +13,7 @@ import { SeoService } from '../../core/services/seo.service';
 @Component({
   selector: 'app-landing',
   templateUrl: './landing.html',
-  imports: [Hero, About, Programs, Values, Community, Institute, Advantages, CouncilComponent, Join]
+  imports: [Hero, Proof, Programs, Institute, CouncilComponent, Community, Advantages, HomeFaq, Join]
 })
 export class Landing implements OnInit {
   private seo = inject(SeoService);

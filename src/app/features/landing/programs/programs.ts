@@ -1,10 +1,9 @@
-import { NgStyle } from '@angular/common';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-programs',
-  imports: [NgStyle, RouterLink],
+  imports: [RouterLink],
   templateUrl: './programs.html'
 })
 export class Programs {

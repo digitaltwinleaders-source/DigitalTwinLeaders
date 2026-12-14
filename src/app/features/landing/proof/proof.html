@@ -1,0 +1,21 @@
+<section id="proof" class="bg-white">
+    <div class="container py-5">
+        <div class="row g-4 my-3">
+            @for (quote of quotes; track quote.name) {
+                <div class="col-md-6">
+                    <figure class="h-100 border-start border-3 border-secondary ps-4 mb-0">
+                        <blockquote class="fs-5 mb-3">{{ quote.text }}</blockquote>
+                        <figcaption>
+                            <span class="fw-bold">{{ quote.name }}</span><br>
+                            <span class="fs-7 text-monochrome-500">{{ quote.role }}</span>
+                        </figcaption>
+                    </figure>
+                </div>
+            }
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+            <a class="btn btn-secondary text-monochrome-100 shadow" routerLink="/membership" fragment="membership-plans">Join as a founding member</a>
+            <a routerLink="/council" class="fs-6">See who is on the Council</a>
+        </div>
+    </div>
+</section>

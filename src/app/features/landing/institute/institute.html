@@ -1,29 +1,28 @@
 <section id="knowledge-hub">
     <div class="container py-5">
-        <div class="my-5 max-w-3xl mx-auto">
-            <p class="text-center text-secondary mb-3 font-support fs-7" data-aos="fade-up">DTL KNOWLEDGE HUB</p>
-            <h2 class="text-center display-3 mb-4 fw-bold" data-aos="fade-up">Learning included with membership</h2>
-            <p class="text-center fs-6 fs-md-5 mt-4" data-aos="fade-up">Council Membership includes the DTL Knowledge Hub, where members follow vendor-neutral tracks at their own pace.</p>
+        <div class="my-5 max-w-3xl">
+            <h2 class="display-3 mb-4 fw-bold">Learning included with membership</h2>
+            <p class="fs-6 fs-md-5 mb-0">Council Membership includes the DTL Knowledge Hub, where members follow vendor-neutral tracks at their own pace.</p>
         </div>
 
-        <div class="bg-white h-100 rounded-4 border border-1 shadow-sm p-4 p-md-5 max-w-4xl mx-auto mb-5" data-aos="fade-up">
-            <p class="text-secondary mb-3 font-support fs-7">FEATURED TRACK</p>
+        <div class="bg-white rounded-4 border border-1 shadow-sm p-4 p-md-5 max-w-4xl mb-5">
             <h3 class="display-5 mb-3 fw-bold">Digital Twin Project Planner</h3>
-            <p class="fs-6 fs-md-5 mt-4 mb-4">A six-week track inspired by ISO/IEC 30173 that helps you turn your idea into a clear project plan, covering scope, value, stakeholders, and architecture.</p>
+            <p class="fs-6 fs-md-5 mb-4">A six-week track inspired by ISO/IEC 30173 that helps you turn your idea into a clear project plan, covering scope, value, stakeholders, and architecture. About an hour a week.</p>
 
             <div class="row">
                 @for (item of list; track item) {
                     <div class="col-md-6 mb-3">
                         <div class="d-flex gap-2">
-                            <div class="bg-secondary-300 bg-opacity-25 rounded-circle d-flex justify-content-center align-items-center flex-shrink-0" [ngStyle]="{width: '24px', height: '24px'}">
-                                <i class="bi bi-check-lg text-secondary text-center fs-6"></i>
-                            </div>
-                            <h5 class="fs-6 fw-bold m-0 text-center">{{item}}</h5>
+                            <i class="bi bi-check-lg text-secondary fs-5 flex-shrink-0" aria-hidden="true"></i>
+                            <p class="fs-6 fw-bold m-0">{{item}}</p>
                         </div>
                     </div>
                 }
             </div>
-            <button class="btn btn-secondary text-monochrome-100 mt-4" routerLink="/knowledge-hub">Explore the Hub</button>
+            <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
+                <a class="btn btn-secondary text-monochrome-100" routerLink="/membership" fragment="membership-plans">Join as a founding member</a>
+                <a routerLink="/project-planner">See the Planner</a>
+            </div>
         </div>
     </div>
 </section>

@@ -1,9 +1,8 @@
-import { NgStyle } from '@angular/common';
 import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-advantages',
-  imports: [NgStyle],
+  imports: [],
   templateUrl: './advantages.html'
 })
 export class Advantages {

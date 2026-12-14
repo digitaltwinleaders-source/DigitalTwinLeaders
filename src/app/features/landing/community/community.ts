@@ -1,13 +1,16 @@
-import { NgStyle } from '@angular/common';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-community',
-  imports: [RouterLink, NgStyle],
+  imports: [RouterLink],
   templateUrl: './community.html'
 })
 export class Community {
+  get sectors(): string {
+    return this.cardList.map(card => card.title).join(', ');
+  }
+
   cardList = [
     {
       title: 'Smart Cities',

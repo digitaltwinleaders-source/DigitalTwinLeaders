@@ -9,11 +9,12 @@ import { SeoService } from '../../../../core/services/seo.service';
 import { ToastService } from '../../../../core/services/toast';
 import type { CouncilProfileData } from '../../../../app.routes';
 import { CouncilProfileImageService } from './council-profile-image.service';
+import { JoinCta } from '../../../../shared/components/join-cta/join-cta';
 
 @Component({
   selector: 'app-council-profile',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, JoinCta],
   templateUrl: './council-profile.html',
   styleUrls: ['./council-profile.scss']
 })

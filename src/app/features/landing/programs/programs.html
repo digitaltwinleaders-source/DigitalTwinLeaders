@@ -1,33 +1,23 @@
 <section id="membership" class="bg-primary">
     <div class="container py-5">
-        <div class="my-5">
-            <p class="text-center text-secondary mb-3 font-support fs-7" data-aos="fade-up">COUNCIL MEMBERSHIP</p>
-            <h2 class="text-center text-monochrome-100 display-3 fw-bold mb-4" data-aos="fade-up">Share. Connect. Lead.</h2>
-            <p class="text-center text-monochrome-100 text-opacity-75 fs-5 mt-4 w-100 w-md-75 w-xxl-50 mx-auto" data-aos="fade-up">Council Membership gives you practical ways to share your experience, learn from peers, and grow your standing in the field.</p>
+        <div class="my-5 max-w-3xl">
+            <h2 class="text-monochrome-100 display-3 fw-bold mb-4">Share. Connect. Lead.</h2>
+            <p class="text-monochrome-100 text-opacity-75 fs-5 mb-0">Council Membership gives you practical ways to share your experience, learn from peers, and grow your standing in the field.</p>
         </div>
 
-        <div class="row my-5">
-            @for (card of cardList; track $index) {
-                <div class="col-md-6 mb-4" data-aos="fade-up" attr.data-aos-delay="{{ $index * 250 }}">
-                    <div class="d-flex align-items-start gap-4 bg-monochrome-100 bg-opacity-5 border border-1 border-primary-200 rounded-4 h-100 shadow-sm p-4">
-                        <div class="bg-secondary bg-opacity-25 rounded-3 d-flex justify-content-center align-items-center flex-shrink-0" [ngStyle]="{width: '56px', height: '56px'}">
-                            <i class="bi bi-{{ card.icon }} fs-3 text-secondary"></i>
-                        </div>
-                        <div>
-                            <h5 class="text-monochrome-100 fw-bold mb-3">{{ card.title }}</h5>
-                            <p class="text-monochrome-100 text-opacity-75 mb-0 fs-7 fs-md-6">{{ card.description }}</p>
-                            <div class="d-flex flex-wrap gap-2 mt-4">
-                                 @for (tag of card.tags; track $index) {
-                                     <span class="bg-secondary bg-opacity-10 text-secondary rounded-4 py-1 px-2 fs-8">{{ tag }}</span>
-                                 }
-                            </div>
-                        </div>
+        <div class="row g-0 mb-5">
+            @for (card of cardList; track card.title) {
+                <div class="col-md-6 pe-md-5">
+                    <div class="border-top border-primary-200 py-4">
+                        <h3 class="text-monochrome-100 fw-bold fs-4 mb-2">{{ card.title }}</h3>
+                        <p class="text-monochrome-100 text-opacity-75 mb-0">{{ card.description }}</p>
                     </div>
                 </div>
             }
         </div>
-        <div class="text-center">
-            <a class="btn btn-secondary text-monochrome-100 shadow" routerLink="/membership">See membership</a>
+        <div class="d-flex flex-wrap align-items-center gap-3">
+            <a class="btn btn-secondary text-monochrome-100 shadow" routerLink="/membership" fragment="membership-plans">Join as a founding member</a>
+            <a class="text-monochrome-100 text-decoration-underline" routerLink="/membership">See everything membership includes</a>
         </div>
     </div>
 </section>

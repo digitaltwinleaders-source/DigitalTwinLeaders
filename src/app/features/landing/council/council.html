@@ -1,9 +1,9 @@
 <section id="council" class="py-6">
     <div class="container">
-        <div class="text-center mb-5">
+        <div class="mb-5" [class.text-center]="!featuredOnly()">
             <h2 class="mb-2">DTL Council</h2>
             <p class="fs-6 fs-md-5 text-monochrome-500">
-            Practitioners from contractors, consultancies, government bodies and technology firms.
+            Practitioners from contractors, consultancies, government bodies and technology firms. Every member is a Council Member, listed publicly with their project experience.
             </p>
         </div>
 
@@ -161,6 +161,10 @@
         @if (featuredOnly()) {
             <div class="text-center mt-4">
                 <a class="btn btn-primary shadow" routerLink="/council">See all members</a>
+            </div>
+        } @else {
+            <div class="mt-5">
+                <app-join-cta heading="Join the Council" body="Every paying member is a Council Member: listed publicly, with an editor to help you publish and a method to plan your next project."/>
             </div>
         }
     </div>

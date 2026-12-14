@@ -7,13 +7,14 @@ import { COUNCIL_REGIONS, CouncilMember, CouncilRegion } from '../../../core/mod
 import { nameInitial } from '../../../core/utils/utils';
 import { CouncilCardComponent } from './card/card';
 import { SeoService } from '../../../core/services/seo.service';
+import { JoinCta } from '../../../shared/components/join-cta/join-cta';
 
 const PAGE_SIZE = 12;
 
 @Component({
   selector: 'app-council',
   standalone: true,
-  imports: [CommonModule, RouterLink, CouncilCardComponent],
+  imports: [CommonModule, RouterLink, CouncilCardComponent, JoinCta],
   templateUrl: './council.html',
   styleUrls: ['./council.scss']
 })

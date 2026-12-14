@@ -10,11 +10,12 @@ import { SeoService } from '../../../../core/services/seo.service';
 import { CouncilMember } from '../../../../core/models/council-member.model';
 import { CouncilService } from '../../../../core/services/council.service';
 import { ImageService } from '../../../../core/services/image.service';
+import { JoinCta } from '../../../../shared/components/join-cta/join-cta';
 
 @Component({
   selector: 'app-blog-detail',
   standalone: true,
-  imports: [CommonModule, RouterModule, Subscribe],
+  imports: [CommonModule, RouterModule, Subscribe, JoinCta],
   templateUrl: './details.html',
   styleUrls: ['./details.scss']
 })
