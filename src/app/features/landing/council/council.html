@@ -1,7 +1,8 @@
-<section id="council" class="py-6">
+@if (!featuredOnly() || loading() || displayedMembers().length > 0) {
+<section id="council" class="py-5">
     <div class="container">
         <div class="mb-5" [class.text-center]="!featuredOnly()">
-            <h2 class="mb-2">DTL Council</h2>
+            <h2 class="fs-1 fw-bold mb-3">DTL Council</h2>
             <p class="fs-6 fs-md-5 text-monochrome-500">
             Practitioners from contractors, consultancies, government bodies and technology firms. Every member is a Council Member, listed publicly with their project experience.
             </p>
@@ -169,3 +170,4 @@
         }
     </div>
 </section>
+}

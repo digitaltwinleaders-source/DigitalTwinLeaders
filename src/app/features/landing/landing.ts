@@ -8,12 +8,13 @@ import { Community } from './community/community';
 import { Advantages } from './advantages/advantages';
 import { Institute } from './institute/institute';
 import { CouncilComponent } from './council/council';
+import { MobileCta } from '../../shared/components/mobile-cta/mobile-cta';
 import { SeoService } from '../../core/services/seo.service';
 
 @Component({
   selector: 'app-landing',
   templateUrl: './landing.html',
-  imports: [Hero, Proof, Programs, Institute, CouncilComponent, Community, Advantages, HomeFaq, Join]
+  imports: [Hero, Proof, Programs, Institute, CouncilComponent, Community, Advantages, HomeFaq, Join, MobileCta]
 })
 export class Landing implements OnInit {
   private seo = inject(SeoService);
