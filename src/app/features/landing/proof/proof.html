@@ -3,7 +3,7 @@
         <div class="row g-4 my-3">
             @for (quote of quotes; track quote.name) {
                 <div class="col-md-6">
-                    <figure class="h-100 rounded-3 p-4 p-md-5 mb-0" style="background-color: #F7F3E8;">
+                    <figure class="h-100 bg-monochrome-150 rounded-4 border border-1 p-4 p-md-5 mb-0">
                         <blockquote class="fs-5 mb-3">{{ quote.text }}</blockquote>
                         <figcaption class="d-flex align-items-center gap-3">
                             @if (photoFor(quote.name); as photo) {
