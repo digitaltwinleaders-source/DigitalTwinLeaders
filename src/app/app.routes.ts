@@ -75,12 +75,7 @@ export const routes: Routes = [
                 path: '',
                 loadComponent: () => import('./features/landing/landing').then(m => m.Landing)
             },
-            {
-                path: 'knowledge-hub',
-                loadComponent: () =>
-                    import('./features/landing/full-institute/full-institute')
-                        .then(m => m.FullInstitute)
-            },
+            { path: 'knowledge-hub', redirectTo: 'project-planner', pathMatch: 'full' },
             {
                 path: 'project-planner',
                 loadComponent: () =>
