@@ -35,6 +35,9 @@
                         </div>
                         <h3 class="fs-4 fw-bold mb-3">{{ benefit.title }}</h3>
                         <p class="fs-6 text-monochrome-500 mb-0">{{ benefit.description }}</p>
+                        @if (benefit.link) {
+                            <a class="d-inline-block fs-6 mt-3" [routerLink]="benefit.link">{{ benefit.linkLabel }}</a>
+                        }
                     </article>
                 </div>
             }
