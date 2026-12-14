@@ -8,7 +8,7 @@ import { nameInitial } from '../../../core/utils/utils';
 
 // Members whose quote is shown on the home page. Photos come from the same
 // council records that power the directory, matched by name.
-const FEATURED_QUOTE_NAMES = ['Theo Kakardakos', 'Rafaela Tiengo'];
+const FEATURED_QUOTE_NAMES = ['Islam Khalil', 'Rafaela Tiengo'];
 
 @Component({
   selector: 'app-proof',

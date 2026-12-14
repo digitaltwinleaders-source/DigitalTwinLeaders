@@ -21,9 +21,9 @@ export const MEMBER_QUOTES: MemberQuote[] = [
     role: 'GIS Consultant, UAE',
   },
   {
-    text: 'A structured, practical path from a digital twin idea to a project that can be funded and delivered. Even with years of BIM/GIS experience, I found it a very valuable planning framework.',
-    name: 'Theo Kakardakos',
-    role: 'COO, Greece',
+    text: 'I would encourage anyone interested in connecting technology with real operational outcomes to join Digital Twin Leaders.',
+    name: 'Islam Khalil',
+    role: 'DTPP Practitioner, Egypt',
   },
   {
     text: 'A great opportunity to move forward with digital twins, with tools ready to use.',
