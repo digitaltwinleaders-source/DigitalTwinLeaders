@@ -23,7 +23,7 @@ export const MEMBER_QUOTES: MemberQuote[] = [
   {
     text: 'I would encourage anyone interested in connecting technology with real operational outcomes to join Digital Twin Leaders.',
     name: 'Islam Khalil',
-    role: 'DTPP Practitioner, Egypt',
+    role: 'AECO Digital Transformation Advisor, Egypt',
   },
   {
     text: 'A great opportunity to move forward with digital twins, with tools ready to use.',
