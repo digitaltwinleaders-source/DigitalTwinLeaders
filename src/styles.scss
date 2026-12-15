@@ -9,3 +9,16 @@
     transition: none !important;
   }
 }
+
+// Digital twin visual on the home page ("Who it is for")
+@media (prefers-reduced-motion: no-preference) {
+  .twin-go, .twin-back { opacity: 0; animation-duration: 3.6s; animation-timing-function: linear; animation-iteration-count: infinite; }
+  .twin-go { animation-name: twin-go; }
+  .twin-back { animation-name: twin-back; }
+  .twin-d2 { animation-delay: 1.2s; }
+  .twin-d3 { animation-delay: 2.4s; }
+  .twin-pulse { animation: twin-pulse 2.4s ease-in-out infinite; }
+}
+@keyframes twin-go { 0% { transform: translateX(0); opacity: 0; } 15%, 85% { opacity: 1; } 100% { transform: translateX(104px); opacity: 0; } }
+@keyframes twin-back { 0% { transform: translateX(0); opacity: 0; } 15%, 85% { opacity: 1; } 100% { transform: translateX(-104px); opacity: 0; } }
+@keyframes twin-pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }

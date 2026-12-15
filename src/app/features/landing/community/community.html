@@ -8,7 +8,30 @@
                 <p class="fs-7 text-monochrome-500 mb-0">Sectors: {{ sectors }}.</p>
             </div>
             <div class="col-lg-6 offset-lg-1">
-                <img src="assets/city-twin.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Isometric model of a city block linked to a data source, representing a digital twin" class="img-fluid w-100 rounded-3" style="aspect-ratio: 16 / 9; max-height: 440px; object-fit: cover;">
+                <svg class="d-block w-100" style="max-height: 440px;" viewBox="0 0 380 250" role="img" aria-labelledby="twin-title twin-desc" focusable="false">
+                    <title id="twin-title">A real-world entity linked to its digital entity</title>
+                    <desc id="twin-desc">A city skyline on the left labelled real-world entity and its wireframe copy on the right labelled digital entity. Dots travel from the city to the digital entity as data, and back as insight.</desc>
+                    <defs><marker id="twin-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+                    <rect width="380" height="250" rx="12" fill="#000063"/>
+                    <g transform="translate(0,-28)" font-family="inherit">
+                        <line x1="20" y1="200" x2="134" y2="200" stroke="#FFFFFF" stroke-opacity="0.4"/>
+                        <rect x="24" y="150" width="18" height="50" fill="#6F86B8"/><rect x="46" y="110" width="20" height="90" fill="#8FA4D0"/><rect x="70" y="76" width="22" height="124" fill="#6F86B8"/><rect x="96" y="130" width="16" height="70" fill="#8FA4D0"/><rect x="116" y="158" width="14" height="42" fill="#6F86B8"/>
+                        <g fill="#000063" fill-opacity="0.45"><rect x="29" y="160" width="5" height="6"/><rect x="35" y="160" width="5" height="6"/><rect x="29" y="180" width="5" height="6"/><rect x="35" y="180" width="5" height="6"/><rect x="51" y="120" width="5" height="6"/><rect x="57" y="120" width="5" height="6"/><rect x="51" y="142" width="5" height="6"/><rect x="57" y="142" width="5" height="6"/><rect x="51" y="164" width="5" height="6"/><rect x="57" y="164" width="5" height="6"/><rect x="76" y="86" width="5" height="6"/><rect x="83" y="86" width="5" height="6"/><rect x="76" y="108" width="5" height="6"/><rect x="83" y="108" width="5" height="6"/><rect x="76" y="130" width="5" height="6"/><rect x="83" y="130" width="5" height="6"/><rect x="76" y="152" width="5" height="6"/><rect x="83" y="152" width="5" height="6"/><rect x="100" y="140" width="5" height="6"/><rect x="106" y="140" width="5" height="6"/><rect x="100" y="162" width="5" height="6"/><rect x="106" y="162" width="5" height="6"/><rect x="120" y="168" width="5" height="6"/><rect x="120" y="184" width="5" height="6"/></g>
+                        <circle class="twin-pulse" cx="81" cy="80" r="3" fill="#FFFFFF"/><circle class="twin-pulse" cx="56" cy="114" r="3" fill="#FFFFFF"/><circle class="twin-pulse" cx="104" cy="134" r="3" fill="#FFFFFF"/>
+                        <line x1="248" y1="200" x2="362" y2="200" stroke="#3B9BFF" stroke-opacity="0.5"/>
+                        <g fill="none" stroke="#3B9BFF"><rect x="252" y="150" width="18" height="50"/><rect x="274" y="110" width="20" height="90"/><rect x="298" y="76" width="22" height="124"/><rect x="324" y="130" width="16" height="70"/><rect x="344" y="158" width="14" height="42"/></g>
+                        <g stroke="#3B9BFF" stroke-opacity="0.35" stroke-width="0.5"><line x1="252" y1="170" x2="270" y2="170"/><line x1="252" y1="186" x2="270" y2="186"/><line x1="274" y1="130" x2="294" y2="130"/><line x1="274" y1="150" x2="294" y2="150"/><line x1="274" y1="170" x2="294" y2="170"/><line x1="274" y1="186" x2="294" y2="186"/><line x1="298" y1="96" x2="320" y2="96"/><line x1="298" y1="116" x2="320" y2="116"/><line x1="298" y1="136" x2="320" y2="136"/><line x1="298" y1="156" x2="320" y2="156"/><line x1="298" y1="176" x2="320" y2="176"/><line x1="324" y1="150" x2="340" y2="150"/><line x1="324" y1="170" x2="340" y2="170"/><line x1="324" y1="186" x2="340" y2="186"/><line x1="344" y1="178" x2="358" y2="178"/></g>
+                        <circle class="twin-pulse" cx="309" cy="80" r="3" fill="#3B9BFF"/><circle class="twin-pulse" cx="284" cy="114" r="3" fill="#3B9BFF"/><circle class="twin-pulse" cx="332" cy="134" r="3" fill="#3B9BFF"/>
+                        <path d="M140 126H244" fill="none" stroke="#3B9BFF" stroke-opacity="0.45" marker-end="url(#twin-arrow)"/>
+                        <path d="M244 166H140" fill="none" stroke="#B5D4F4" stroke-opacity="0.45" marker-end="url(#twin-arrow)"/>
+                        <circle class="twin-go twin-d1" cx="140" cy="126" r="3.5" fill="#3B9BFF"/><circle class="twin-go twin-d2" cx="140" cy="126" r="3.5" fill="#3B9BFF"/><circle class="twin-go twin-d3" cx="140" cy="126" r="3.5" fill="#3B9BFF"/>
+                        <circle class="twin-back twin-d1" cx="244" cy="166" r="3.5" fill="#B5D4F4"/><circle class="twin-back twin-d2" cx="244" cy="166" r="3.5" fill="#B5D4F4"/><circle class="twin-back twin-d3" cx="244" cy="166" r="3.5" fill="#B5D4F4"/>
+                        <text x="192" y="112" text-anchor="middle" font-size="12" fill="#3B9BFF">Data</text>
+                        <text x="192" y="188" text-anchor="middle" font-size="12" fill="#B5D4F4">Insight</text>
+                        <text x="76" y="232" text-anchor="middle" font-size="13" font-weight="500" fill="#FFFFFF">Real-world entity</text>
+                        <text x="304" y="232" text-anchor="middle" font-size="13" font-weight="500" fill="#FFFFFF">Digital entity</text>
+                    </g>
+                </svg>
             </div>
         </div>
     </div>
