@@ -107,6 +107,10 @@ export class CouncilProfileComponent {
     }
   }
 
+  private absoluteUrl(url: string): string {
+    return url.startsWith('/') ? `https://www.digitaltwinleaders.com${url}` : url;
+  }
+
   private updateSeo(member: CouncilMember): void {
     const description = member.bio?.trim()
       || `${member.name} is a member of the Digital Twin Leaders Council.`;
@@ -114,7 +118,7 @@ export class CouncilProfileComponent {
     this.seo.update({
       title: `${member.name}, DTL Council Member`,
       description,
-      image: this.profileCardUrl() || this.photoUrl() || undefined,
+      image: this.profileCardUrl() || this.absoluteUrl(this.photoUrl()) || undefined,
       url,
       type: 'profile',
       jsonLd: {
@@ -123,7 +127,7 @@ export class CouncilProfileComponent {
         name: member.name,
         jobTitle: member.role || undefined,
         description,
-        image: this.photoUrl() || undefined,
+        image: this.absoluteUrl(this.photoUrl()) || undefined,
         url,
         sameAs: member.linkedInUrl ? [member.linkedInUrl] : undefined,
         worksFor: member.organization

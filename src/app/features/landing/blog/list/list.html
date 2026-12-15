@@ -35,7 +35,7 @@
                             {{ featuredBlog()!.category }}
                         </span>
                         <h2 class="fs-1 fw-bold text-primary mb-4 text-break">
-                        {{ featuredBlog()!.title }}
+                        <a [routerLink]="['/blog', featuredBlog()!.slug]" (click)="$event.stopPropagation()" class="text-reset text-decoration-none">{{ featuredBlog()!.title }}</a>
                         </h2>
                         <p class="fs-6 fs-md-5 text-monochrome-500 text-break">
                         {{ featuredBlog()!.excerpt }}

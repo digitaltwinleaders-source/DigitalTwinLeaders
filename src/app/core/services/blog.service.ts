@@ -24,6 +24,8 @@ import { Observable, firstValueFrom, from } from 'rxjs';
 import { map, timeout } from 'rxjs/operators';
 import { Blog } from '../models/blog.model';
 import { environment } from '../../../environments/environment';
+import { IMAGE_MANIFEST } from '../generated/image-manifest';
+import { staticImageUrl } from '../utils/image-hash';
 
 const TIMEOUT_MS = 8000;
 const PAGE_SIZE = 6;
@@ -224,6 +226,52 @@ export class BlogService {
     return { id: snap.docs[0].id, ...snap.docs[0].data() } as Blog;
   }
 
+  /**
+   * Prerender only. Every published post, newest first, without the article
+   * body, so the blog index can be rendered with real links in its HTML. The
+   * browser keeps using the Firestore SDK.
+   */
+  getPublishedForPrerender(): Observable<Blog[]> {
+    const url = `https://firestore.googleapis.com/v1/projects/${environment.firebase.projectId}/databases/(default)/documents:runQuery`;
+    return this.http.post<{
+      document?: {
+        name: string;
+        fields?: Record<string, Record<string, unknown>>;
+      };
+    }[]>(url, {
+      structuredQuery: {
+        from: [{ collectionId: this.COLLECTION }],
+        where: {
+          fieldFilter: {
+            field: { fieldPath: 'status' },
+            op: 'EQUAL',
+            value: { stringValue: 'published' }
+          }
+        },
+        orderBy: [{ field: { fieldPath: 'createdAt' }, direction: 'DESCENDING' }],
+        select: {
+          fields: [
+            'slug', 'title', 'excerpt', 'category', 'author', 'readTime',
+            'createdAt', 'status', 'coverImageUrl', 'coverImageBase64'
+          ].map(fieldPath => ({ fieldPath }))
+        }
+      }
+    }).pipe(
+      map(results => results
+        .filter(result => result.document)
+        .map(result => {
+          const document = result.document!;
+          const data = Object.fromEntries(
+            Object.entries(document.fields || {}).map(([key, value]) => [
+              key,
+              this.decodeFirestoreValue(value)
+            ])
+          );
+          return { id: document.name.split('/').pop() || '', ...data } as Blog;
+        }))
+    );
+  }
+
   private async getBlogBySlugFromRest(slug: string): Promise<Blog | null> {
     const url = `https://firestore.googleapis.com/v1/projects/${environment.firebase.projectId}/databases/(default)/documents:runQuery`;
     const response = await firstValueFrom(this.http.post<{
@@ -327,6 +375,10 @@ export class BlogService {
   }
 
   getCoverUrl(blog: Partial<Blog>): string {
-    return blog.coverImageUrl || blog.coverImageBase64 || '';
+    if (blog.coverImageUrl) return blog.coverImageUrl;
+    const data = blog.coverImageBase64;
+    if (!data) return '';
+    // A static file written at build time, only when it matches the stored data.
+    return staticImageUrl(IMAGE_MANIFEST.covers, blog.slug, data) ?? data;
   }
 }

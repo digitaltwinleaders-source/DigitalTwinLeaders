@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve --host 0.0.0.0",
-    "build": "ng build --configuration production --base-href / && npx tsx scripts/generate-sitemap.mts",
+    "build": "npx tsx scripts/externalize-images.mts && ng build --configuration production --base-href / && npx tsx scripts/generate-sitemap.mts",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "deploy": "npx ngh --dir=dist/digital-twin-leaders/browser",
