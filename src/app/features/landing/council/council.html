@@ -6,6 +6,9 @@
             <p class="fs-6 fs-md-5 text-monochrome-500">
             Practitioners from contractors, consultancies, government bodies and technology firms. Every member is a Council Member, listed publicly with their project experience.
             </p>
+            @if (featuredOnly() && !loading() && members().length > 0 && countryCount() > 1) {
+                <p class="fs-5 fw-bold text-primary mb-0 mt-3">{{ members().length }} practitioners in {{ countryCount() }} countries</p>
+            }
         </div>
 
         @if (!featuredOnly()) {

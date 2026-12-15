@@ -1,5 +1,4 @@
 import { Component, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { MEMBER_QUOTES } from '../../../core/data/membership.data';
 import { CouncilService } from '../../../core/services/council.service';
 import { ImageService } from '../../../core/services/image.service';
@@ -12,7 +11,7 @@ const FEATURED_QUOTE_NAMES = ['Islam Khalil', 'Rafaela Tiengo'];
 
 @Component({
   selector: 'app-proof',
-  imports: [RouterLink],
+  imports: [],
   templateUrl: './proof.html'
 })
 export class Proof {

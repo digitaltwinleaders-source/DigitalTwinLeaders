@@ -55,6 +55,9 @@ export class CouncilComponent implements OnInit {
   });
   hasMore = computed(() => !this.featuredOnly()
     && this.filteredMembers().length > this.displayedMembers().length);
+  countryCount = computed(() => new Set(
+    this.members().map(m => (m.countryName || m.country || '').trim().toLowerCase()).filter(Boolean)
+  ).size);
   loading = signal(true);
   hoveredId = signal<string | null>(null);
   skeletons = [1, 2, 3, 4, 5, 6];

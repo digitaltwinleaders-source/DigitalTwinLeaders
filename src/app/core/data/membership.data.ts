@@ -39,6 +39,10 @@ export const MEMBER_QUOTES: MemberQuote[] = [
 
 export const MEMBERSHIP_FAQS: MembershipFaq[] = [
   {
+    question: 'What do I have to do as a member?',
+    answer: 'Nothing. Membership is privileges, not duties. You can publish your articles, request a written interview, apply to speak, follow the Planner path for digital twin projects, and earn a certificate of completion.',
+  },
+  {
     question: 'I don\'t lead digital twin projects. Is this for me?',
     answer: 'Yes. DTL is for people who work on digital twins in any role, including those moving in from BIM, GIS, IoT and engineering. You do not need to have led a project. What counts is the work you have contributed to and what you learned from it.',
   },
@@ -59,6 +63,7 @@ export const MEMBERSHIP_FAQS: MembershipFaq[] = [
 
 /** Questions shown on the homepage, in this order. Must match a question in MEMBERSHIP_FAQS. */
 export const HOME_FAQ_QUESTIONS: string[] = [
+  'What do I have to do as a member?',
   'I don\'t lead digital twin projects. Is this for me?',
   'Is DTL vendor-neutral?',
   'How long does the Planner take?',
