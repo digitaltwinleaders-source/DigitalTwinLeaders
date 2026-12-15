@@ -1,7 +1,7 @@
 import { mkdirSync, rmSync, writeFileSync } from 'fs';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { environment } from '../src/environments/environment.ts';
+import { environment } from '../src/environments/environment.prod.ts';
 import { imageHash, type ImageManifest } from '../src/app/core/utils/image-hash.ts';
 
 // Runs before `ng build`. Writes council photos and blog covers that are stored
