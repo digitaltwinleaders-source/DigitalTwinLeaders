@@ -1,0 +1,41 @@
+name: Verify branch build (no publish)
+
+# Test-only. Builds the branch against live Firebase data and checks the
+# prerendered output. It never publishes anything.
+on:
+  push:
+    branches: ['seo-verify**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --legacy-peer-deps
+      - run: npm run build
+      - name: Report prerendered output
+        run: |
+          cd dist/digital-twin-leaders/browser
+          echo "== sizes (bytes) =="
+          for f in index.html membership/index.html council/index.html blog/index.html project-planner/index.html; do printf "%s %s\n" "$f" "$(wc -c < $f)"; done
+          echo "== council profile pages =="
+          ls council | head -30
+          echo "== canonical on each council profile =="
+          for f in council/*/index.html; do echo "$f $(grep -o 'rel="canonical" href="[^"]*"' $f | cut -d'"' -f4)"; done
+          echo "== titles =="
+          for f in index.html membership/index.html council/index.html blog/index.html project-planner/index.html; do echo "$f $(grep -o '<title>[^<]*</title>' $f)"; done
+          echo "== blog index article links =="
+          grep -o 'href="/blog/[^"]*"' blog/index.html | sort -u | head -20
+          echo "== blog post pages =="
+          ls blog | head -20
+          echo "== sitemap =="
+          cat sitemap.xml | head -60
+          echo "== inline base64 images per page =="
+          for f in index.html council/index.html blog/index.html; do printf "%s %s\n" "$f" "$(grep -o 'data:image' $f | wc -l)"; done
