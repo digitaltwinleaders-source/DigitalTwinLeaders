@@ -42,7 +42,7 @@ export const MEMBERSHIP_FAQS: MembershipFaq[] = [
     question: 'What does it take to be a member?',
     answer: 'Nothing. You are a Council Member from the moment you join, and everything after that is a privilege rather than a duty.',
   },
-  { question: 'Is this an accredited qualification?', answer: 'No. Practitioner Status is DTL\'s own recognition for completing the Planner. It is not accredited by any engineering, BIM or standards body, and we do not present it as one. What you walk away with is the planning package you built, a certificate, a badge on your listing, and a LinkedIn post about your work.' },
+  { question: 'What is Practitioner Status?', answer: 'DTL\'s own recognition for completing the Planner, and a record of the work behind it: the planning package you built, a certificate, and a badge on your profile. It is a practitioner credential rather than a formal accreditation, and we do not present it as one.' },
   { question: 'How do the seniority levels work?', answer: 'Seniority follows how long you have supported DTL. Each year you renew is a year you have helped keep the community running.' },
   { question: 'Does paying guarantee my article gets published?', answer: 'No. Every submission goes through editorial review and we edit it with you before anything is published. Membership gives you the route in and an editor; the review is what decides.' },
   { question: 'What do I keep if I do not renew?', answer: 'The six Planner outputs and your certificate are yours to keep and use on your projects. The listing and badge are for current members: we can keep your page visible labelled as a former member, or remove it if you ask.' },
