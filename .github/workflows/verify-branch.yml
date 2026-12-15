@@ -50,3 +50,9 @@ jobs:
           find . -name index.html -printf "%s %p\n" | sort -rn | head -12
           echo "== ng-state (transfer cache) size per page =="
           for f in index.html council/index.html membership/index.html; do printf "%s %s\n" "$f" "$(grep -o '<script id="ng-state"[^>]*>[^<]*' $f | wc -c)"; done
+          echo "== blog index: links and sample =="
+          grep -o 'href="/blog/[^"]*"' blog/index.html | sort -u
+          echo "== image file types =="
+          file generated/photos/* generated/covers/* | cut -c1-110 | head -30
+          echo "== img tags on council index =="
+          grep -o '<img[^>]*generated[^>]*>' council/index.html | head -3 | cut -c1-200
