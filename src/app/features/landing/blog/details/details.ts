@@ -144,7 +144,7 @@ export class BlogDetailComponent implements OnInit {
               '@type': 'Person',
               name,
             }))
-          : undefined,
+          : { '@type': 'Organization', name: 'Digital Twin Leaders' },
         image: blog.coverImageUrl || undefined,
         datePublished: createdAtDate && !Number.isNaN(createdAtDate.getTime())
           ? createdAtDate.toISOString()

@@ -4,6 +4,8 @@ import { DOCUMENT } from '@angular/common';
 
 export interface SeoData {
   title: string;
+  /** Use as the whole <title>, without the " | Digital Twin Leaders" suffix. */
+  fullTitle?: string;
   description: string;
   image?: string;
   url?: string;
@@ -24,7 +26,11 @@ export class SeoService {
   private readonly baseUrl = 'https://www.digitaltwinleaders.com';
 
   update(data: SeoData) {
-    const fullTitle = data.title ? `${data.title} | ${this.siteName}` : this.siteName;
+    const fullTitle = data.fullTitle
+      ? data.fullTitle
+      : data.title
+        ? `${data.title} | ${this.siteName}`
+        : this.siteName;
     this.title.setTitle(fullTitle);
 
     this.meta.updateTag({ name: 'description', content: data.description });
@@ -62,7 +68,17 @@ export class SeoService {
     }
   }
 
-  private getCanonicalUrl(path: string): string {
+  private getCanonicalUrl(input: string): string {
+    // Callers may pass a path ('/blog') or an absolute URL. Reduce either to a
+    // path so the base URL is never prepended twice.
+    let path = input.trim();
+    if (/^https?:\/\//i.test(path)) {
+      try {
+        path = new URL(path).pathname;
+      } catch {
+        path = path.replace(/^https?:\/\/[^/]+/i, '');
+      }
+    }
     const normalizedPath = path.startsWith('/') ? path : `/${path}`;
     if (normalizedPath === '/') return `${this.baseUrl}/`;
     return `${this.baseUrl}${normalizedPath.replace(/\/+$/, '')}/`;

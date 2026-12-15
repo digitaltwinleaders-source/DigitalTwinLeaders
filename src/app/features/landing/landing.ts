@@ -22,7 +22,8 @@ export class Landing implements OnInit {
   ngOnInit() {
     this.seo.update({
       title: '',
-      description: 'Digital Twin Leaders is a global professional community where digital twin professionals make their mark: stay current, exchange ideas with practitioners worldwide, and build a reputation through what you contribute.',
+      fullTitle: 'Digital Twin Leaders: Vendor-Neutral Practitioner Community',
+      description: 'A vendor-neutral community for digital twin practitioners. Publish your project experience, get listed publicly and plan your next twin in six weeks.',
       url: '/',
       keywords: 'digital twin, digital twins, digital twin community, digital twin professionals, digital twin council, digital twin project planning, digital twin articles, digital twin events, smart cities, smart city, BIM, GIS, IoT, digital twin standards, ISO/IEC 30173',
       jsonLd: {
@@ -32,7 +33,12 @@ export class Landing implements OnInit {
         url: 'https://www.digitaltwinleaders.com',
         logo: 'https://www.digitaltwinleaders.com/assets/logo.png',
         description: 'A global professional community where digital twin professionals make their mark by sharing what they have learned, connecting with peers, and growing their standing in the field.',
-        sameAs: ['https://www.linkedin.com/company/digitaltwinleaders'],
+        sameAs: [
+          'https://www.linkedin.com/company/digitaltwinleaders',
+          'https://x.com/DigitalTwinLead',
+          'https://www.youtube.com/@digitaltwinleaders',
+          'https://www.instagram.com/digitaltwinleaders',
+        ],
       },
     });
   }
