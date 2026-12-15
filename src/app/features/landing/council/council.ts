@@ -69,8 +69,8 @@ export class CouncilComponent implements OnInit {
     // featuredOnly, and must not overwrite their tags.
     if (!this.featuredOnly()) {
       this.seo.update({
-        title: 'Council Members',
-        description: 'The practitioners listed in the Digital Twin Leaders Council: digital twin professionals from contractors, consultancies, government bodies and technology firms across the Middle East, Africa, Europe, the Americas and Asia-Pacific.',
+        title: 'Digital Twin Practitioner Council',
+        description: 'Digital twin practitioners listed in the Digital Twin Leaders Council, from contractors, consultancies, government bodies and technology firms worldwide.',
         url: '/council',
         keywords: 'digital twin practitioners, digital twin professionals directory, digital twin community members, DTL Council',
       });
@@ -90,8 +90,8 @@ export class CouncilComponent implements OnInit {
   // who is actually in this community instead of inferring it.
   private publishDirectoryMarkup(members: CouncilMember[]): void {
     this.seo.update({
-      title: 'Council Members',
-      description: 'The practitioners listed in the Digital Twin Leaders Council: digital twin professionals from contractors, consultancies, government bodies and technology firms across the Middle East, Africa, Europe, the Americas and Asia-Pacific.',
+      title: 'Digital Twin Practitioner Council',
+      description: 'Digital twin practitioners listed in the Digital Twin Leaders Council, from contractors, consultancies, government bodies and technology firms worldwide.',
       url: '/council',
       jsonLd: {
         '@context': 'https://schema.org',

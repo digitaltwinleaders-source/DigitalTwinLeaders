@@ -54,8 +54,8 @@ export class Membership implements OnInit {
       error: () => this.councilLoading.set(false),
     });
     this.seo.update({
-      title: 'Membership',
-      description: 'Council Membership at Digital Twin Leaders: $299 a year, full refund within 14 days. Publish articles under your own name, get listed publicly as a practitioner, apply to speak, and plan a real project with the Digital Twin Project Planner.',
+      title: 'Join the Digital Twin Community',
+      description: 'Join the Digital Twin Leaders Council: $299 a year, 14-day refund. Publish under your name, get listed as a practitioner and plan a project with the Planner.',
       url: '/membership',
       jsonLd: {
         '@context': 'https://schema.org',
