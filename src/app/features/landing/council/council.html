@@ -6,9 +6,6 @@
             <p class="fs-6 fs-md-5 text-monochrome-500">
             Practitioners from contractors, consultancies, government bodies and technology firms. Every member is a Council Member, listed publicly with their project experience.
             </p>
-            @if (featuredOnly() && !loading() && members().length > 0 && countryCount() > 1) {
-                <p class="fs-5 fw-bold text-primary mb-0 mt-3">{{ members().length }} practitioners in {{ countryCount() }} countries</p>
-            }
         </div>
 
         @if (!featuredOnly()) {
@@ -150,8 +147,8 @@
             </div>
         } @else {
             <div class="row">
-            @for (member of displayedMembers(); track member.id) {
-                <div class="col-md-6 col-lg-3 mb-4">
+            @for (member of displayedMembers(); track member.id; let i = $index) {
+                <div class="col-md-6 col-lg-3 mb-4" [class.d-none]="featuredOnly() && i >= 6" [class.d-lg-block]="featuredOnly() && i >= 6">
                     <app-council-card [member]="member"/>
                 </div>
             }

@@ -36,7 +36,7 @@
                         <h3 class="fs-4 fw-bold mb-3">{{ benefit.title }}</h3>
                         <p class="fs-6 text-monochrome-500 mb-0">{{ benefit.description }}</p>
                         @if (benefit.link) {
-                            <a class="d-inline-block fs-6 mt-3" [routerLink]="benefit.link">{{ benefit.linkLabel }}</a>
+                            <a class="btn btn-outline-primary btn-sm mt-3" [routerLink]="benefit.link">{{ benefit.linkLabel }}</a>
                         }
                     </article>
                 </div>
@@ -190,13 +190,10 @@
             @for (item of frequentlyAskedQuestions; track item.question; let questionIndex = $index) {
                 <details class="membership-faq-item bg-white rounded-3 border p-3 mb-3" [open]="questionIndex === 0">
                     <summary class="d-flex align-items-center justify-content-between gap-3 fw-bold text-primary cursor-pointer">{{ item.question }}</summary>
-                    <p class="fs-7 text-monochrome-500 mt-3 mb-0">
-                        @if (item.answerLink; as answerLink) {
-                            {{ item.answer }}<a [routerLink]="answerLink.route">{{ answerLink.label }}</a>{{ answerLink.suffix }}
-                        } @else {
-                            {{ item.answer }}
-                        }
-                    </p>
+                    <p class="fs-7 text-monochrome-500 mt-3 mb-0">{{ item.answer }}</p>
+                    @if (item.answerLink; as answerLink) {
+                        <a class="btn btn-outline-primary btn-sm mt-3" [routerLink]="answerLink.route">{{ answerLink.label }}</a>
+                    }
                 </details>
             }
         </div>

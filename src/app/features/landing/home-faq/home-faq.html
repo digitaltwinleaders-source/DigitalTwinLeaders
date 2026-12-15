@@ -8,17 +8,14 @@
                 @for (item of faqs; track item.question; let first = $first) {
                     <details class="border-top py-3" [open]="first">
                         <summary class="fw-bold text-primary cursor-pointer">{{ item.question }}</summary>
-                        <p class="fs-7 text-monochrome-500 mt-3 mb-0">
-                            @if (item.answerLink; as answerLink) {
-                                {{ item.answer }}<a [routerLink]="answerLink.route">{{ answerLink.label }}</a>{{ answerLink.suffix }}
-                            } @else {
-                                {{ item.answer }}
-                            }
-                        </p>
+                        <p class="fs-7 text-monochrome-500 mt-3 mb-0">{{ item.answer }}</p>
+                        @if (item.answerLink; as answerLink) {
+                            <a class="btn btn-outline-primary btn-sm mt-3" [routerLink]="answerLink.route">{{ answerLink.label }}</a>
+                        }
                     </details>
                 }
-                <div class="border-top pt-3">
-                    <a routerLink="/membership" fragment="faq" class="fs-6">More questions on the membership page</a>
+                <div class="border-top pt-4">
+                    <a routerLink="/membership" fragment="faq" class="btn btn-outline-primary">More questions</a>
                 </div>
             </div>
         </div>

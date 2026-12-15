@@ -48,16 +48,13 @@ export class CouncilComponent implements OnInit {
     const members = this.members();
     if (this.featuredOnly()) {
       const featuredMembers = members.filter(member => member.featured);
-      return featuredMembers.length ? featuredMembers : members.slice(0, 8);
+      return (featuredMembers.length ? featuredMembers : members).slice(0, 8);
     }
 
     return this.filteredMembers().slice(0, this.visibleCount());
   });
   hasMore = computed(() => !this.featuredOnly()
     && this.filteredMembers().length > this.displayedMembers().length);
-  countryCount = computed(() => new Set(
-    this.members().map(m => (m.countryName || m.country || '').trim().toLowerCase()).filter(Boolean)
-  ).size);
   loading = signal(true);
   hoveredId = signal<string | null>(null);
   skeletons = [1, 2, 3, 4, 5, 6];
