@@ -58,7 +58,7 @@ export const MEMBERSHIP_FAQS: MembershipFaq[] = [
   { question: 'What do I finish with?', answer: 'Six outputs: the Digital Twin Readiness Checklist, Communication Diagnostic Toolkit, Scope & Value Definition, Stakeholder Alignment Toolkit, Digital Twin 3-Stages Engine, and the Digital Twin Project Canvas that brings them together.' },
   { question: 'How does Team Membership work?', answer: 'It covers three named people, and you can add more at $199 each. After purchase we email you to collect the names.' },
   { question: 'Can I cancel?', answer: 'Any time, through the link in your emails or by emailing community@digitaltwinleaders.com. Your membership runs to the end of the term you paid for.' },
-  { question: 'What if it\'s not for me?', answer: 'Full refund within 14 days, no reason needed, as long as the conditions in our Refund Policy are met.', answerLink: { label: 'Read the Refund Policy', route: '/refund-policy', suffix: '' } },
+  { question: 'What if it\'s not for me?', answer: 'Full refund within 14 days, as long as the conditions in our Refund Policy are met.', answerLink: { label: 'Read the Refund Policy', route: '/refund-policy', suffix: '' } },
 ];
 
 /** Questions shown on the homepage, in this order. Must match a question in MEMBERSHIP_FAQS. */
