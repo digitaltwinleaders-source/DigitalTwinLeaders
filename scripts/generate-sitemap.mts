@@ -27,7 +27,18 @@ async function generate() {
 
   const q = query(collection(db, 'blogs'), where('status', '==', 'published'));
   const snapshot = await getDocs(q);
-  const slugs = snapshot.docs.map(doc => doc.data()['slug']).filter(Boolean);
+  const toDate = (value: any): string | undefined => {
+    const date = value?.toDate ? value.toDate() : value ? new Date(value) : undefined;
+    return date && !Number.isNaN(date.getTime()) ? date.toISOString().slice(0, 10) : undefined;
+  };
+  const blogDocs = snapshot.docs
+    .map(doc => ({
+      slug: doc.data()['slug'],
+      lastmod: toDate(doc.data()['updatedAt']) ?? toDate(doc.data()['createdAt'])
+    }))
+    .filter(b => b.slug);
+  const slugs = blogDocs.map(b => b.slug);
+  const blogLastmod = new Map<string, string | undefined>(blogDocs.map(b => [`/blog/${b.slug}`, b.lastmod]));
   const councilSnapshot = await getDocs(collection(db, 'council'));
   const councilMembers = councilSnapshot.docs.map(doc => ({
     id: doc.id,
@@ -45,18 +56,18 @@ async function generate() {
   const councilSlugs = councilMembers.map(getCouncilProfileSlug);
   await generateCouncilProfileCards(councilMembers);
 
-  const staticRoutes = ['/', '/membership', '/blog', '/council', '/knowledge-hub', '/project-planner', '/terms', '/refund-policy', '/privacy'];
+  const staticRoutes = ['/', '/membership', '/blog', '/council', '/project-planner', '/terms', '/refund-policy', '/privacy'];
   const blogRoutes = slugs.map((slug: string) => `/blog/${slug}`);
   const councilRoutes = councilSlugs.map(slug => `/council/${slug}`);
   const allRoutes = [...staticRoutes, ...blogRoutes, ...councilRoutes];
-  const lastmod = new Date().toISOString().slice(0, 10);
+  // Only emit <lastmod> when the content has a real edit date. A build-date
+  // stamp on every URL teaches search engines to ignore the field.
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${allRoutes.map(route => `  <url>
     <loc>${baseUrl}${route.endsWith('/') ? route : route + '/'}</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>${route === '/' ? 'weekly' : 'monthly'}</changefreq>
+${blogLastmod.get(route) ? `    <lastmod>${blogLastmod.get(route)}</lastmod>\n` : ''}    <changefreq>${route === '/' ? 'weekly' : 'monthly'}</changefreq>
   </url>`).join('\n')}
 </urlset>`;
 

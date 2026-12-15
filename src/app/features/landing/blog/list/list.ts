@@ -42,8 +42,8 @@ export class BlogListComponent implements OnInit, OnDestroy {
 
   async ngOnInit() {
     this.seo.update({
-      title: 'Blog',
-      description: 'Latest articles and insights from Digital Twin Leaders.',
+      title: 'Digital Twin Insights from Practitioners',
+      description: 'Practitioner articles and interviews on digital twin planning, readiness, standards and delivery, published by Digital Twin Leaders.',
       url: '/blog',
     });
     this.blogService.getFeaturedBlog().pipe(takeUntil(this.destroy$)).subscribe(b => {
