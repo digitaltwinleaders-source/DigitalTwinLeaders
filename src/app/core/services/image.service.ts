@@ -1,4 +1,6 @@
 import { Injectable } from '@angular/core';
+import { IMAGE_MANIFEST } from '../generated/image-manifest';
+import { staticImageUrl } from '../utils/image-hash';
 
 @Injectable({ providedIn: 'root' })
 export class ImageService {
@@ -112,7 +114,11 @@ export class ImageService {
   // ── Migration helper ──────────────────────────────────────────────────────
   // When migrating to Firebase Storage, call this to get the display URL.
   // Components always call this — they never read photoBase64 directly.
-  getDisplayUrl(member: { photoBase64?: string; imageUrl?: string }): string {
-    return member.imageUrl || member.photoBase64 || '';
+  getDisplayUrl(member: { id?: string; slug?: string; photoBase64?: string; imageUrl?: string }): string {
+    if (member.imageUrl) return member.imageUrl;
+    const data = member.photoBase64;
+    if (!data) return '';
+    // A static file written at build time, only when it matches the stored data.
+    return staticImageUrl(IMAGE_MANIFEST.photos, member.slug || member.id, data) ?? data;
   }
 }

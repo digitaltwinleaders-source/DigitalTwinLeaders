@@ -6,7 +6,7 @@ import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { provideHttpClient, withFetch, withJsonpSupport } from '@angular/common/http';
 import { environment } from '../environments/environment';
 import { routes } from './app.routes';
-import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
+import { provideClientHydration, withEventReplay, withHttpTransferCacheOptions } from '@angular/platform-browser';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -20,6 +20,14 @@ export const appConfig: ApplicationConfig = {
     provideFirebaseApp(() => initializeApp(environment.firebase)),
     provideAuth(() => getAuth()),
     provideFirestore(() => getFirestore()),
-    provideClientHydration(withEventReplay())
+    provideClientHydration(
+      withEventReplay(),
+      // Firestore REST responses carry whole base64 images and are only fetched
+      // during prerendering; the browser reads Firestore through the SDK. Keep
+      // them out of the page's transfer cache so they are not shipped twice.
+      withHttpTransferCacheOptions({
+        filter: req => !req.url.startsWith('https://firestore.googleapis.com/')
+      })
+    )
   ]
 };

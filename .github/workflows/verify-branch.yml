@@ -39,3 +39,14 @@ jobs:
           cat sitemap.xml | head -60
           echo "== inline base64 images per page =="
           for f in index.html council/index.html blog/index.html; do printf "%s %s\n" "$f" "$(grep -o 'data:image' $f | wc -l)"; done
+          echo "== static image files =="
+          ls generated/photos 2>/dev/null | wc -l
+          ls generated/covers 2>/dev/null | wc -l
+          echo "== every /generated/ URL used in html exists =="
+          missing=0
+          for u in $(grep -rhoE '/generated/(photos|covers)/[A-Za-z0-9._-]+' --include=index.html . | sort -u); do [ -f ".$u" ] || { echo "MISSING $u"; missing=1; }; done
+          echo "missing=$missing"
+          echo "== html sizes, all pages =="
+          find . -name index.html -printf "%s %p\n" | sort -rn | head -12
+          echo "== ng-state (transfer cache) size per page =="
+          for f in index.html council/index.html membership/index.html; do printf "%s %s\n" "$f" "$(grep -o '<script id="ng-state"[^>]*>[^<]*' $f | wc -c)"; done

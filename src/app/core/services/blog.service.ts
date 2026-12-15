@@ -24,6 +24,8 @@ import { Observable, firstValueFrom, from } from 'rxjs';
 import { map, timeout } from 'rxjs/operators';
 import { Blog } from '../models/blog.model';
 import { environment } from '../../../environments/environment';
+import { IMAGE_MANIFEST } from '../generated/image-manifest';
+import { staticImageUrl } from '../utils/image-hash';
 
 const TIMEOUT_MS = 8000;
 const PAGE_SIZE = 6;
@@ -327,6 +329,10 @@ export class BlogService {
   }
 
   getCoverUrl(blog: Partial<Blog>): string {
-    return blog.coverImageUrl || blog.coverImageBase64 || '';
+    if (blog.coverImageUrl) return blog.coverImageUrl;
+    const data = blog.coverImageBase64;
+    if (!data) return '';
+    // A static file written at build time, only when it matches the stored data.
+    return staticImageUrl(IMAGE_MANIFEST.covers, blog.slug, data) ?? data;
   }
 }
