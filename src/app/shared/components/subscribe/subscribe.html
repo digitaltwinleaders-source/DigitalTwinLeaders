@@ -12,9 +12,9 @@
             }
         </div>
     } @else {
-        <form class="w-100 w-md-auto">
+        <form class="w-100 w-md-auto flex-md-grow-1" style="min-width: 0;">
             <label for="heroSubscribtionInput" class="visually-hidden">Email address</label>
-            <input type="email" class="form-control" [(ngModel)]="email" #emailModel="ngModel" required email name="email" id="heroSubscribtionInput" placeholder="Enter Your Email" [class.is-invalid]="emailModel.invalid && emailModel.touched" style="min-width: 300px;">
+            <input type="email" class="form-control" [(ngModel)]="email" #emailModel="ngModel" required email name="email" id="heroSubscribtionInput" placeholder="Enter Your Email" [class.is-invalid]="emailModel.invalid && emailModel.touched" style="min-width: 0;">
             @if (emailModel.invalid && emailModel.touched) {
                 <div class="text-danger text-start w-100 mt-1 small ms-1">
                     @if (emailModel.errors?.['required']) {
@@ -26,7 +26,7 @@
                 </div>
             }
         </form>
-        <button class="btn w-100 w-md-auto" [ngClass]="buttonClass()" (click)="!emailModel.invalid && !isLoading() && subscribe()" [disabled]="(emailModel.invalid && emailModel.touched) || isLoading()">
+        <button class="btn w-100 w-md-auto flex-shrink-0" [ngClass]="buttonClass()" (click)="!emailModel.invalid && !isLoading() && subscribe()" [disabled]="(emailModel.invalid && emailModel.touched) || isLoading()">
             @if(isLoading()) {
                 <span>Subscribing...</span>
             } @else {
