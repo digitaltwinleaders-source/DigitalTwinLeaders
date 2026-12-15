@@ -226,6 +226,52 @@ export class BlogService {
     return { id: snap.docs[0].id, ...snap.docs[0].data() } as Blog;
   }
 
+  /**
+   * Prerender only. Every published post, newest first, without the article
+   * body, so the blog index can be rendered with real links in its HTML. The
+   * browser keeps using the Firestore SDK.
+   */
+  getPublishedForPrerender(): Observable<Blog[]> {
+    const url = `https://firestore.googleapis.com/v1/projects/${environment.firebase.projectId}/databases/(default)/documents:runQuery`;
+    return this.http.post<{
+      document?: {
+        name: string;
+        fields?: Record<string, Record<string, unknown>>;
+      };
+    }[]>(url, {
+      structuredQuery: {
+        from: [{ collectionId: this.COLLECTION }],
+        where: {
+          fieldFilter: {
+            field: { fieldPath: 'status' },
+            op: 'EQUAL',
+            value: { stringValue: 'published' }
+          }
+        },
+        orderBy: [{ field: { fieldPath: 'createdAt' }, direction: 'DESCENDING' }],
+        select: {
+          fields: [
+            'slug', 'title', 'excerpt', 'category', 'author', 'readTime',
+            'createdAt', 'status', 'coverImageUrl', 'coverImageBase64'
+          ].map(fieldPath => ({ fieldPath }))
+        }
+      }
+    }).pipe(
+      map(results => results
+        .filter(result => result.document)
+        .map(result => {
+          const document = result.document!;
+          const data = Object.fromEntries(
+            Object.entries(document.fields || {}).map(([key, value]) => [
+              key,
+              this.decodeFirestoreValue(value)
+            ])
+          );
+          return { id: document.name.split('/').pop() || '', ...data } as Blog;
+        }))
+    );
+  }
+
   private async getBlogBySlugFromRest(slug: string): Promise<Blog | null> {
     const url = `https://firestore.googleapis.com/v1/projects/${environment.firebase.projectId}/databases/(default)/documents:runQuery`;
     const response = await firstValueFrom(this.http.post<{

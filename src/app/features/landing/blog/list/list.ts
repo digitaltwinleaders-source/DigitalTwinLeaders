@@ -1,7 +1,7 @@
 import {
-  Component, inject, signal, OnInit, OnDestroy
+  Component, inject, signal, OnInit, OnDestroy, PLATFORM_ID
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { QueryDocumentSnapshot } from '@angular/fire/firestore';
@@ -21,6 +21,7 @@ import { SeoService } from '../../../../core/services/seo.service';
 export class BlogListComponent implements OnInit, OnDestroy {
   blogService = inject(BlogService);
   private seo = inject(SeoService);
+  private platformId = inject(PLATFORM_ID);
 
   featuredBlog = signal<Blog | null>(null);
   recentBlogs = signal<Blog[]>([]);
@@ -46,6 +47,17 @@ export class BlogListComponent implements OnInit, OnDestroy {
       description: 'Practitioner articles and interviews on digital twin planning, readiness, standards and delivery, published by Digital Twin Leaders.',
       url: '/blog',
     });
+
+    // Prerender: render the posts into the static HTML so search engines see
+    // real article links. The browser path below is unchanged.
+    if (!isPlatformBrowser(this.platformId)) {
+      this.blogService.getPublishedForPrerender().pipe(takeUntil(this.destroy$)).subscribe({
+        next: posts => this.applyPrerenderedPosts(posts),
+        error: () => { /* keep the loading state, exactly as before */ }
+      });
+      return;
+    }
+
     this.blogService.getFeaturedBlog().pipe(takeUntil(this.destroy$)).subscribe(b => {
       this.featuredBlog.set(b);
       this.blogService.getRecentBlogs(4, b?.id).pipe(takeUntil(this.destroy$)).subscribe(r => this.recentBlogs.set(r));
@@ -59,6 +71,18 @@ export class BlogListComponent implements OnInit, OnDestroy {
       distinctUntilChanged(),
       takeUntil(this.destroy$)
     ).subscribe(term => this.applySearch(term));
+  }
+
+  private applyPrerenderedPosts(posts: Blog[]) {
+    const pageSize = 6;
+    const featured = posts[0] ?? null;
+    const rest = posts.slice(1);
+    this.featuredBlog.set(featured);
+    this.recentBlogs.set(rest.slice(0, 4));
+    this.blogs.set(rest.slice(0, pageSize));
+    this.hasMore.set(rest.length > pageSize);
+    this.categories.set([...new Set(posts.map(p => p.category).filter(Boolean))].sort());
+    this.loadingBlogs.set(false);
   }
 
   ngOnDestroy() {
