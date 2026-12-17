@@ -13,7 +13,7 @@ export class RefundPolicy implements OnInit {
   ngOnInit() {
     this.seo.update({
       title: 'Refund Policy',
-      description: 'Learn when and how to request a refund for DTL membership.',
+      description: '14-day refund, no questions asked. No refunds after 14 days. How to ask for a refund on DTL membership.',
       url: '/refund-policy',
     });
   }

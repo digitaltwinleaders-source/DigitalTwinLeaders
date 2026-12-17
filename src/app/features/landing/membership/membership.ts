@@ -29,7 +29,7 @@ export class Membership implements OnInit {
     { icon: 'person-badge', title: 'Your listing.', description: 'A member page on the DTL website from day one, with a link you can put in a CV, a proposal or an email signature.' },
     { icon: 'file-earmark-text', title: 'An editor.', description: 'Send an article, or answer interview questions by email. A DTL editor shapes it with you, publishes it under your name, and shares it on DTL\'s channels.' },
     { icon: 'mic', title: 'A stage.', description: 'Put yourself forward to speak at DTL events and webinars about projects you\'ve delivered.' },
-    { icon: 'journal-richtext', title: 'The Planner.', description: 'The Digital Twin Project Planner: a six-week track, about an hour a week, with six outputs that become a planning package for a real project. Completing it earns DTPP Practitioner Status.', link: '/project-planner', linkLabel: 'See the Planner' },
+    { icon: 'journal-richtext', title: 'The Planner.', description: 'The Digital Twin Project Planner: a six-week track, about an hour a week, with six outputs that become a planning package for a real project. Completing it earns DTPP Practitioner Status.', link: '/membership', fragment: 'membership-plans', linkLabel: 'See the Planner', interview: true },
     { icon: 'linkedin', title: 'Announcements.', description: 'DTL announces your milestones on its LinkedIn page: joining, DTPP Practitioner Status, a published article or interview, speaking at a DTL event, and each new seniority level.' },
   ];
 
@@ -55,7 +55,7 @@ export class Membership implements OnInit {
     });
     this.seo.update({
       title: 'Join the Digital Twin Community',
-      description: 'Join the Digital Twin Leaders Council: $299 a year, 14-day refund. Publish under your name, get listed as a practitioner and plan a project with the Planner.',
+      description: 'Join the Digital Twin Leaders Council: $299 a year. 14-day refund, no questions asked. No refunds after 14 days. Get listed, publish your work and use the Planner.',
       url: '/membership',
       jsonLd: {
         '@context': 'https://schema.org',

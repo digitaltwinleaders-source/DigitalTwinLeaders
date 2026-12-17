@@ -5,7 +5,7 @@
             <h1 class="display-2 text-monochrome-100 fw-bold my-3">For practitioners whose project experience should count for more than the project.</h1>
             <p class="fs-5 fs-md-4 text-monochrome-100 text-opacity-75 mb-3">$299 a year. $699 for a team of three. Founding rate for the first 50 members.</p>
             <a class="btn btn-secondary text-monochrome-100 shadow" routerLink="/membership" fragment="membership-plans">Join as a founding member</a>
-            <p class="text-monochrome-100 text-opacity-75 mt-3 mb-0">14-day refund.</p>
+            <p class="text-monochrome-100 text-opacity-75 mt-3 mb-0">14-day refund, no questions asked. No refunds after 14 days.</p>
         </div>
     </div>
 </section>
@@ -36,12 +36,29 @@
                         <h3 class="fs-4 fw-bold mb-3">{{ benefit.title }}</h3>
                         <p class="fs-6 text-monochrome-500 mb-0">{{ benefit.description }}</p>
                         @if (benefit.link) {
-                            <a class="btn btn-outline-primary btn-sm mt-3" [routerLink]="benefit.link">{{ benefit.linkLabel }}</a>
+                            <div class="d-flex flex-wrap gap-2 mt-3">
+                                <a class="btn btn-outline-primary btn-sm" [routerLink]="benefit.link" [fragment]="benefit.fragment">{{ benefit.linkLabel }}</a>
+                                @if (benefit.interview) {
+                                    <a class="btn btn-outline-primary btn-sm" routerLink="/blog/science-under-the-hood-rafaela-tiengo-on-infrastructure-monitoring">Read Rafaela Tiengo's interview</a>
+                                }
+                            </div>
                         }
                     </article>
                 </div>
             }
         </div>
+    </div>
+</section>
+
+<section class="bg-white" aria-label="Sample Project Canvas">
+    <div class="container py-5 py-md-6">
+        <figure class="max-w-5xl mx-auto text-center mb-0">
+            <p class="fs-5 fw-bold text-primary mb-1">A completed Digital Twin Project Canvas, from a Council member.</p>
+            <p class="fs-7 text-monochrome-500 mb-4">Theo Kakardakos, Council Member, Digital Twin Leaders</p>
+            <img class="img-fluid w-100 rounded-4 border border-1 shadow-sm" src="/assets/canvas/theo-kakardakos-project-canvas.webp" width="2339" height="1654" loading="lazy"
+                 alt="Digital Twin Project Canvas by Theo Kakardakos: water distribution network loss reduction. Utility, figures and targets are illustrative.">
+            <a class="btn btn-outline-primary mt-4" href="/assets/canvas/theo-kakardakos-project-canvas.pdf" target="_blank" rel="noopener">Open the full canvas (PDF)</a>
+        </figure>
     </div>
 </section>
 
@@ -145,38 +162,22 @@
     </div>
 </section>
 
-<section id="membership-plans" class="membership-plans container pt-5" aria-label="Membership plans">
-    <div class="max-w-5xl mx-auto" data-aos="fade-up">
-        <div class="text-center mb-4">
-            <p class="text-secondary mb-3 font-support fs-7">WHAT IT COSTS</p>
-            <h2 class="fs-1 fw-bold mb-4">Plans</h2>
-            <div class="row g-3 justify-content-center">
-                <div class="col-md-6">
-                    <article class="bg-white h-100 rounded-4 border border-1 shadow-sm p-4 text-start">
-                        <h3 class="fs-4 fw-bold text-primary mb-2">Council Membership</h3>
-                        <p class="fs-5 fw-bold mb-2">$299 a year.</p>
-                        <p class="fs-6 text-monochrome-500 mb-0">One person — listing, editor, stage, Planner and announcements.</p>
-                    </article>
-                </div>
-                <div class="col-md-6">
-                    <article class="bg-white h-100 rounded-4 border border-1 shadow-sm p-4 text-start">
-                        <h3 class="fs-4 fw-bold text-primary mb-2">Team Membership</h3>
-                        <p class="fs-5 fw-bold mb-2">$699 a year for three named people.</p>
-                        <p class="fs-6 text-monochrome-500 mb-0">$199 for each extra person.</p>
-                    </article>
-                </div>
-            </div>
-            <p class="fs-6 text-monochrome-500 mt-4 mb-0">Both include the Planner, the listing, editorial support, speaking applications and recognition. The founding rate is for the first 50 members, and you keep it for as long as you stay a member. Membership renews yearly, with an email before each renewal.</p>
-        </div>
+<section id="membership-plans" class="membership-plans container pt-3" aria-label="Membership plans">
+    <div class="max-w-5xl mx-auto">
+        <h2 class="fs-1 fw-bold text-center mb-2">Plans</h2>
         <stripe-pricing-table
             pricing-table-id="prctbl_1Uc2h3HxK29xVzMVVinQnVmw"
             publishable-key="pk_live_51UZyBrHxK29xVzMVA2JxIxRaHczzHEjhHbggbuA4OieHhrEoSqTZj5sjy3OMsA7Odg2cG7JLdueDTEFx6kO29PuG00G4YAwcL6">
         </stripe-pricing-table>
+        <p class="text-center fs-6 text-monochrome-500 mt-3 mb-0">$299 a year for one person. $699 a year for a team of three, $199 for each extra person. The founding rate is for the first 50 members, and you keep it for as long as you stay a member. Membership renews yearly, with an email before each renewal.</p>
         <p class="text-center text-primary fw-bold mt-3 mb-0">
             <i class="bi bi-shield-check text-secondary me-1 align-baseline" aria-hidden="true"></i>
-            Full refund within 14 days.
+            14-day refund, no questions asked. No refunds after 14 days.
         </p>
-        <p class="text-center fs-7 mt-2 mb-5">By joining you agree to our <a routerLink="/terms">Terms</a> and <a routerLink="/refund-policy">Refund Policy</a>, and confirm you've read our <a routerLink="/privacy">Privacy Policy</a>.</p>
+        <div class="text-center mt-3">
+            <a class="btn btn-outline-primary btn-sm" routerLink="/blog/science-under-the-hood-rafaela-tiengo-on-infrastructure-monitoring">Read Rafaela Tiengo's interview</a>
+        </div>
+        <p class="text-center fs-7 mt-3 mb-5">By joining you agree to our <a routerLink="/terms">Terms</a> and <a routerLink="/refund-policy">Refund Policy</a>, and confirm you've read our <a routerLink="/privacy">Privacy Policy</a>.</p>
     </div>
 </section>
 
