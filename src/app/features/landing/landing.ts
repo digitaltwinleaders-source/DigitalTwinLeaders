@@ -23,7 +23,7 @@ export class Landing implements OnInit {
     this.seo.update({
       title: '',
       fullTitle: 'Digital Twin Leaders: Vendor-Neutral Practitioner Community',
-      description: 'A vendor-neutral community for digital twin practitioners. Publish your project experience, get listed publicly and plan your next twin in six weeks.',
+      description: 'A vendor-neutral community for digital twin practitioners. Publish your project experience, get listed publicly and plan a digital twin project in six weeks.',
       url: '/',
       keywords: 'digital twin, digital twins, digital twin community, digital twin professionals, digital twin council, digital twin project planning, digital twin articles, digital twin events, smart cities, smart city, BIM, GIS, IoT, digital twin standards, ISO/IEC 30173',
       jsonLd: {
