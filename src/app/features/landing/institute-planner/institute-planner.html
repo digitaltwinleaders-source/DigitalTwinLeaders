@@ -48,8 +48,8 @@
          <div class="container mx-auto" data-aos="fade-up">
              <h2 class="text-center fs-1 fw-bold">Track Details</h2>
              <div class="row mt-5">
-                 @for (card of programDetails; track $index; let last = $last) {
-                     <div class="col-md-6 col-lg-equal mb-4" [class.offset-md-3]="last" [class.offset-lg-0]="last">
+                 @for (card of programDetails; track $index) {
+                     <div class="col-md-6 col-lg-4 mb-4">
                          <div class="bg-white h-100 rounded-4 border border-1 shadow-sm p-4">
                              <div class="bg-secondary-300 bg-opacity-25 rounded-3 d-flex justify-content-center align-items-center mb-3 mx-auto" [ngStyle]="{width: '48px', height: '48px'}">
                                  <i class="bi bi-{{ card.icon }} text-secondary text-center fs-4"></i>
@@ -85,6 +85,9 @@
                 </div>
                 <p class="text-center fs-5 mt-4 mb-0">Without clear answers, projects suffer from misaligned expectations, unclear scope, and difficulty demonstrating value.</p>
                 <p class="text-center fs-5 fw-bold text-primary mt-4 mb-0">This track provides a practical framework to help practitioners bring greater clarity, alignment, and confidence to Digital Twin initiatives.</p>
+                <div class="max-w-xl mx-auto mt-4 bg-white rounded-3 border border-1 border-primary p-3">
+                    <p class="text-center fs-6 fw-bold m-0">No live project needed. Use your own project or an imagined one, and build it chapter by chapter. Interactive scenarios along the way show you the outcome of each decision.</p>
+                </div>
             </div>
         </div>
     </div>

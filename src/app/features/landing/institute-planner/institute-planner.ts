@@ -19,6 +19,11 @@ export class InstitutePlanner implements OnInit {
       icon: 'book'
     },
     {
+      title: 'APPROACH',
+      description: 'Your Project, Interactive Scenarios',
+      icon: 'signpost-split'
+    },
+    {
       title: 'EFFORT',
       description: 'Six Weeks, About 1 Hour per Week',
       icon: 'clock'
