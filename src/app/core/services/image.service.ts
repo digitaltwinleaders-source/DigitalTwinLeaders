@@ -106,6 +106,46 @@ export class ImageService {
     });
   }
 
+  /**
+   * Logos keep their transparency, so they are stored as PNG (WebP if the PNG
+   * is too big), never as JPEG. Scaled to fit 400 x 200.
+   */
+  compressLogoToBase64(file: File): Promise<string> {
+    return new Promise((resolve, reject) => {
+      if (!file.type.startsWith('image/')) {
+        reject(new Error('File must be an image'));
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const MAX_W = 400, MAX_H = 200, MAX_KB = 150;
+          let scale = Math.min(1, MAX_W / img.width, MAX_H / img.height);
+          for (let attempt = 0; attempt < 4; attempt++) {
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            canvas.getContext('2d')!.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const png = canvas.toDataURL('image/png');
+            if (this.getBase64SizeKB(png) <= MAX_KB) { resolve(png); return; }
+            const webp = canvas.toDataURL('image/webp', 0.9);
+            if (webp.startsWith('data:image/webp') && this.getBase64SizeKB(webp) <= MAX_KB) {
+              resolve(webp);
+              return;
+            }
+            scale *= 0.7;
+          }
+          reject(new Error('Logo is too large even after compression. Please use a smaller image.'));
+        };
+        img.onerror = () => reject(new Error('Failed to load image'));
+        img.src = e.target?.result as string;
+      };
+      reader.onerror = () => reject(new Error('Failed to read file'));
+      reader.readAsDataURL(file);
+    });
+  }
+
   private getBase64SizeKB(base64: string): number {
     const base64Data = base64.split(',')[1] || base64;
     return (base64Data.length * 3) / 4 / 1024;

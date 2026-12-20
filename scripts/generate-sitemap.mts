@@ -56,7 +56,7 @@ async function generate() {
   const councilSlugs = councilMembers.map(getCouncilProfileSlug);
   await generateCouncilProfileCards(councilMembers);
 
-  const staticRoutes = ['/', '/membership', '/blog', '/council', '/project-planner', '/terms', '/refund-policy', '/privacy'];
+  const staticRoutes = ['/', '/membership', '/blog', '/council', '/partners', '/project-planner', '/terms', '/refund-policy', '/privacy'];
   const blogRoutes = slugs.map((slug: string) => `/blog/${slug}`);
   const councilRoutes = councilSlugs.map(slug => `/council/${slug}`);
   const allRoutes = [...staticRoutes, ...blogRoutes, ...councilRoutes];

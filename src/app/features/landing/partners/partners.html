@@ -1,0 +1,65 @@
+<section class="py-5">
+    <div class="container">
+        <div class="mb-5 text-center">
+            <h1 class="fs-1 fw-bold mb-3">DTL Partners</h1>
+            <p class="fs-6 fs-md-5 text-monochrome-500 mx-auto partners-intro">
+                Organizations working with Digital Twin Leaders to advance knowledge, collaboration and professional development in digital twins.
+            </p>
+        </div>
+
+        @if (loading()) {
+            <div class="row g-4">
+                @for (n of skeletons; track n) {
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 p-4 gap-3">
+                            <div class="skeleton-logo"></div>
+                            <div class="skeleton-line narrow"></div>
+                            <div class="skeleton-line wide"></div>
+                            <div class="skeleton-line"></div>
+                        </div>
+                    </div>
+                }
+            </div>
+        } @else {
+            <div class="row g-4">
+                @for (partner of partners(); track partner.id) {
+                    <div class="col-md-6 col-lg-4">
+                        @if (partner.websiteUrl) {
+                            <a class="card partner-card h-100 p-4 gap-3 text-decoration-none"
+                               [href]="partner.websiteUrl" target="_blank" rel="noopener noreferrer"
+                               [attr.aria-label]="'Visit ' + partner.name + ' website'">
+                                <i class="bi bi-arrow-up-right partner-arrow text-monochrome-400" aria-hidden="true"></i>
+                                <ng-container *ngTemplateOutlet="body; context: { $implicit: partner }"></ng-container>
+                            </a>
+                        } @else {
+                            <div class="card partner-card partner-card-static h-100 p-4 gap-3">
+                                <ng-container *ngTemplateOutlet="body; context: { $implicit: partner }"></ng-container>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        }
+
+        <aside class="partner-cta mt-5 p-4 p-md-5 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-4" aria-label="Partner with Digital Twin Leaders">
+            <div>
+                <h2 class="fs-3 fw-bold text-primary mb-2">Partner with Digital Twin Leaders</h2>
+                <p class="text-monochrome-500 mb-0">Connect your organization with a global community of professionals who work with digital twins.</p>
+            </div>
+            <a class="btn btn-primary text-monochrome-100 flex-shrink-0" href="mailto:partnerships@digitaltwinleaders.com?subject=Partnership%20with%20Digital%20Twin%20Leaders">Explore partnership opportunities</a>
+        </aside>
+    </div>
+</section>
+
+<ng-template #body let-partner>
+    <div class="partner-logo d-flex align-items-center justify-content-center rounded-2">
+        @if (partner.logoBase64) {
+            <img [src]="partner.logoBase64" [alt]="partner.name + ' logo'" class="mw-100 mh-100 object-fit-contain" />
+        } @else {
+            <span class="fs-2 fw-bold text-secondary">{{ initial(partner) }}</span>
+        }
+    </div>
+    <span class="partner-type badge rounded-pill align-self-start">{{ partner.type }}</span>
+    <h2 class="fs-5 fw-bold text-primary m-0">{{ partner.name }}</h2>
+    <p class="fs-7 text-monochrome-500 m-0">{{ partner.description }}</p>
+</ng-template>
