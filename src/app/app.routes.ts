@@ -55,6 +55,12 @@ export const routes: Routes = [
                     import('./features/admin/council/council')
                         .then(m => m.AdminCouncilComponent)
             },
+            {
+                path: 'partners',
+                loadComponent: () =>
+                    import('./features/admin/partners/partners')
+                        .then(m => m.AdminPartnersComponent)
+            },
             { path: 'blog', loadComponent: () => import('./features/admin/blog-list/blog-list').then(m => m.AdminBlogListComponent) },
             { path: 'blog/new', loadComponent: () => import('./features/admin/blog-editor/blog-editor').then(m => m.AdminBlogEditorComponent) },
             { path: 'blog/edit/:id', loadComponent: () => import('./features/admin/blog-editor/blog-editor').then(m => m.AdminBlogEditorComponent) },
@@ -109,6 +115,11 @@ export const routes: Routes = [
                 path: 'council',
                 loadComponent: () =>
                     import('./features/landing/council/council').then(m => m.CouncilComponent)
+            },
+            {
+                path: 'partners',
+                loadComponent: () =>
+                    import('./features/landing/partners/partners').then(m => m.PartnersComponent)
             },
             {
                 path: 'terms',
