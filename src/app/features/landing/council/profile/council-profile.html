@@ -6,8 +6,8 @@
         <br>
 
         @if (member(); as profile) {
-            <div class="d-flex flex-column flex-md-row align-items-center align-items-md-start justify-content-between gap-4" [class.has-contributions]="contributions().length > 0">
-                <article class="profile-card mx-md-auto">
+            <div class="profile-column d-flex flex-column gap-3 mx-auto">
+                <article class="profile-card">
                     <div class="profile-accent"></div>
                     <div class="profile-content">
                         <div class="profile-photo-wrap">
@@ -86,8 +86,8 @@
 
                 @if (contributions().length) {
                     <aside class="contributions" aria-labelledby="contributions-heading">
-                        <div class="bg-white p-3 rounded-2 border">
-                            <h2 id="contributions-heading" class="field-label fw-normal mb-2">Contributions</h2>
+                        <div class="contributions-panel bg-white p-4 border">
+                            <h2 id="contributions-heading" class="contributions-heading mb-2">Contributions</h2>
                             <ul class="recent-list">
                                 @for (blog of contributions(); track blog.id) {
                                     <li>
@@ -102,7 +102,7 @@
                     </aside>
                 }
             </div>
-            <div class="max-w-4xl mx-auto mt-5">
+            <div class="profile-column mx-auto mt-3">
                 <app-join-cta heading="Get your own Council listing" body="Members are listed publicly with their project experience, and can publish under their own name with an editor's help."/>
             </div>
         } @else {
