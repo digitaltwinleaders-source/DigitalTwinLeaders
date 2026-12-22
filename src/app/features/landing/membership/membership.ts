@@ -55,7 +55,7 @@ export class Membership implements OnInit {
     });
     this.seo.update({
       title: 'Join the Digital Twin Community',
-      description: 'Join the Digital Twin Leaders Council: $299 a year. 14-day refund, no questions asked. No refunds after 14 days. Get listed, publish your work and use the Planner.',
+      description: 'Join the Digital Twin Leaders Council: $299 a year. 14-day refund, no questions asked. Get listed, publish your work and use the Planner.',
       url: '/membership',
       jsonLd: {
         '@context': 'https://schema.org',
