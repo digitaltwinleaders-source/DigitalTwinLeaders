@@ -6,8 +6,8 @@
             <p class="fs-6 fs-md-5 text-monochrome-500">
             Practitioners from contractors, consultancies, government bodies and technology firms. Every member is a Council Member, listed publicly with their project experience.
             </p>
-            @if (featuredOnly() && !loading() && countryCount() > 1 && regionCount() > 1) {
-                <p class="fs-5 fw-bold text-primary mb-0 mt-3">Members in {{ countryCount() }} countries across {{ regionCount() }} regions</p>
+            @if (featuredOnly() && !loading() && countryCount() > 1 && continentCount() > 1) {
+                <p class="fs-5 fw-bold text-primary mb-0 mt-3">Members in {{ countryCount() }} countries across {{ continentCount() }} continents</p>
             }
         </div>
 
@@ -28,45 +28,45 @@
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-3 d-none">
-                    <label class="field-label d-block mb-1" id="council-region-label" for="council-region-trigger">Region</label>
+                    <label class="field-label d-block mb-1" id="council-continent-label" for="council-continent-trigger">Continent</label>
                     <div class="position-relative">
                         <button
-                            id="council-region-trigger"
+                            id="council-continent-trigger"
                             type="button"
                             class="form-control d-flex align-items-center justify-content-between text-start cursor-pointer"
                             aria-haspopup="menu"
-                            aria-controls="council-region-menu"
-                            [attr.aria-expanded]="openFilterDropdown() === 'region'"
-                            (click)="toggleFilterDropdown('region')"
+                            aria-controls="council-continent-menu"
+                            [attr.aria-expanded]="openFilterDropdown() === 'continent'"
+                            (click)="toggleFilterDropdown('continent')"
                         >
-                            <span>{{ selectedRegion() || 'All regions' }}</span>
-                            <i class="bi ms-2" [class.bi-chevron-up]="openFilterDropdown() === 'region'" [class.bi-chevron-down]="openFilterDropdown() !== 'region'" aria-hidden="true"></i>
+                            <span>{{ selectedContinent() || 'All continents' }}</span>
+                            <i class="bi ms-2" [class.bi-chevron-up]="openFilterDropdown() === 'continent'" [class.bi-chevron-down]="openFilterDropdown() !== 'continent'" aria-hidden="true"></i>
                         </button>
-                        @if (openFilterDropdown() === 'region') {
+                        @if (openFilterDropdown() === 'continent') {
                             <button
                                 type="button"
                                 class="council-filter-backdrop"
-                                aria-label="Close region filter"
+                                aria-label="Close continent filter"
                                 (click)="closeFilterDropdown()"
                             ></button>
-                            <div id="council-region-menu" class="dropdown-menu show d-block w-100 p-1 council-filter-menu" role="menu" aria-labelledby="council-region-label">
+                            <div id="council-continent-menu" class="dropdown-menu show d-block w-100 p-1 council-filter-menu" role="menu" aria-labelledby="council-continent-label">
                                 <button
                                     type="button"
                                     class="dropdown-item rounded-1"
                                     role="menuitemradio"
-                                    [attr.aria-checked]="!selectedRegion()"
-                                    [class.active]="!selectedRegion()"
-                                    (click)="selectRegion('')"
-                                >All regions</button>
-                                @for (region of regions; track region) {
+                                    [attr.aria-checked]="!selectedContinent()"
+                                    [class.active]="!selectedContinent()"
+                                    (click)="selectContinent('')"
+                                >All continents</button>
+                                @for (continent of continents; track continent) {
                                     <button
                                         type="button"
                                         class="dropdown-item rounded-1"
                                         role="menuitemradio"
-                                        [attr.aria-checked]="selectedRegion() === region"
-                                        [class.active]="selectedRegion() === region"
-                                        (click)="selectRegion(region)"
-                                    >{{ region }}</button>
+                                        [attr.aria-checked]="selectedContinent() === continent"
+                                        [class.active]="selectedContinent() === continent"
+                                        (click)="selectContinent(continent)"
+                                    >{{ continent }}</button>
                                 }
                             </div>
                         }

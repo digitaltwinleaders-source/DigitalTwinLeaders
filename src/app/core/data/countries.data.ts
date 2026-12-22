@@ -194,3 +194,23 @@ export const COUNTRIES: Country[] = [
     { code: 'zm', name: 'Zambia' },
     { code: 'zw', name: 'Zimbabwe' },
 ];
+
+export const CONTINENTS = ['Africa', 'Asia', 'Europe', 'North America', 'Oceania', 'South America'] as const;
+
+export type Continent = typeof CONTINENTS[number];
+
+const CONTINENT_CODES: Record<Continent, string> = {
+    'Africa': 'dz ao bj bw bf bi cv cm cf td km cg cd ci dj eg gq er sz et ga gm gh gn gw ke ls lr ly mg mw ml mr mu ma mz na ne ng rw st sn sc sl so za ss sd tz tg tn ug zm zw eh re yt sh',
+    'Asia': 'af am az bh bd bt bn kh cn ge hk in id ir iq il jp jo kz kw kg la lb mo my mv mn mm np kp om pk ps ph qa sa sg kr lk sy tw tj th tl tr tm ae uz vn ye',
+    'Europe': 'al ad at by be ba bg hr cy cz dk ee fi fr de gr hu is ie it xk lv li lt lu mt md mc me nl mk no pl pt ro ru sm rs sk si es se ch ua gb va fo gi gg im je ax sj',
+    'North America': 'ag bs bb bz ca cr cu dm do sv gd gt ht hn jm mx ni pa kn lc vc tt us pr bm gl ky aw cw ai vg vi tc ms gp mq sx bl mf pm bq',
+    'South America': 'ar bo br cl co ec gy py pe sr uy ve gf fk',
+    'Oceania': 'au fj ki mh fm nr nz pw pg ws sb to tv vu nc pf gu as ck nu tk wf mp',
+};
+
+// Derived from the member's country, so nothing has to be typed or kept in sync.
+export function continentOf(member: { country?: string; countryName?: string }): Continent | undefined {
+    const name = member.countryName?.trim().toLowerCase();
+    const code = (member.country || COUNTRIES.find(c => c.name.toLowerCase() === name)?.code || '').toLowerCase();
+    return code ? CONTINENTS.find(continent => CONTINENT_CODES[continent].split(' ').includes(code)) : undefined;
+}

@@ -3,7 +3,8 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { CouncilService } from '../../../core/services/council.service';
 import { ImageService } from '../../../core/services/image.service';
-import { COUNCIL_REGIONS, CouncilMember, CouncilRegion } from '../../../core/models/council-member.model';
+import { CouncilMember } from '../../../core/models/council-member.model';
+import { CONTINENTS, Continent, continentOf } from '../../../core/data/countries.data';
 import { nameInitial } from '../../../core/utils/utils';
 import { CouncilCardComponent } from './card/card';
 import { SeoService } from '../../../core/services/seo.service';
@@ -25,21 +26,21 @@ export class CouncilComponent implements OnInit {
 
   featuredOnly = input(false);
   members = signal<CouncilMember[]>([]);
-  regions = COUNCIL_REGIONS;
+  continents = CONTINENTS;
   searchTerm = signal('');
-  selectedRegion = signal('');
+  selectedContinent = signal('');
   practitionerFilter = signal<'all' | 'yes' | 'no'>('all');
-  openFilterDropdown = signal<'region' | 'practitioner' | null>(null);
+  openFilterDropdown = signal<'continent' | 'practitioner' | null>(null);
   visibleCount = signal(PAGE_SIZE);
   filteredMembers = computed(() => {
     const searchTerm = this.searchTerm().trim().toLowerCase();
-    const region = this.selectedRegion();
+    const continent = this.selectedContinent();
     const practitioner = this.practitionerFilter();
 
     return this.members().filter(member =>
       (!searchTerm || [member.name, member.organization, member.role]
         .some(value => value?.toLowerCase().includes(searchTerm)))
-      && (!region || member.region === region)
+      && (!continent || continentOf(member) === continent)
       && (practitioner === 'all'
         || Boolean(member.practitioner) === (practitioner === 'yes'))
     );
@@ -58,7 +59,7 @@ export class CouncilComponent implements OnInit {
   countryCount = computed(() => new Set(
     this.members().map(m => (m.countryName || m.country || '').trim().toLowerCase()).filter(Boolean)
   ).size);
-  regionCount = computed(() => new Set(this.members().map(m => m.region).filter(Boolean)).size);
+  continentCount = computed(() => new Set(this.members().map(continentOf).filter(Boolean)).size);
   loading = signal(true);
   hoveredId = signal<string | null>(null);
   skeletons = [1, 2, 3, 4, 5, 6];
@@ -137,7 +138,7 @@ export class CouncilComponent implements OnInit {
     this.visibleCount.set(PAGE_SIZE);
   }
 
-  toggleFilterDropdown(filter: 'region' | 'practitioner'): void {
+  toggleFilterDropdown(filter: 'continent' | 'practitioner'): void {
     this.openFilterDropdown.update(open => open === filter ? null : filter);
   }
 
@@ -145,8 +146,8 @@ export class CouncilComponent implements OnInit {
     this.openFilterDropdown.set(null);
   }
 
-  selectRegion(region: CouncilRegion | ''): void {
-    this.selectedRegion.set(region);
+  selectContinent(continent: Continent | ''): void {
+    this.selectedContinent.set(continent);
     this.visibleCount.set(PAGE_SIZE);
     this.closeFilterDropdown();
   }

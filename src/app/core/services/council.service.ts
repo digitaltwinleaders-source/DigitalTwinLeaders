@@ -8,7 +8,6 @@ import {
   doc,
   addDoc,
   updateDoc,
-  deleteField,
   deleteDoc,
   query,
   where,
@@ -17,7 +16,7 @@ import {
   Timestamp
 } from '@angular/fire/firestore';
 import { Observable, firstValueFrom, map } from 'rxjs';
-import { COUNCIL_REGIONS, CouncilMember } from '../models/council-member.model';
+import { CouncilMember } from '../models/council-member.model';
 import { environment } from '../../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
@@ -104,14 +103,6 @@ export class CouncilService {
     const fields = Object.fromEntries(
       Object.entries(data).filter(([, value]) => value !== undefined)
     );
-    if (Object.prototype.hasOwnProperty.call(data, 'region') && data.region === undefined) {
-      await updateDoc(ref, {
-        ...fields,
-        region: deleteField(),
-        updatedAt: Timestamp.now()
-      });
-      return;
-    }
     await updateDoc(ref, {
       ...fields,
       updatedAt: Timestamp.now()
@@ -144,7 +135,6 @@ export class CouncilService {
       name: fields.name?.stringValue ?? '',
       slug: fields.slug?.stringValue,
       role: fields.role?.stringValue ?? '',
-      region: COUNCIL_REGIONS.find(region => region === fields.region?.stringValue),
       practitioner: fields.practitioner?.booleanValue ?? false,
       dtph: Number(fields.dtph?.integerValue ?? fields.dtph?.doubleValue ?? 0),
       country: fields.country?.stringValue,

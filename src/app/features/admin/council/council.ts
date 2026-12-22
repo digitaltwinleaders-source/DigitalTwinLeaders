@@ -5,7 +5,7 @@ import { DragDropModule, CdkDragDrop } from '@angular/cdk/drag-drop';
 import { CouncilService } from '../../../core/services/council.service';
 import { ImageService } from '../../../core/services/image.service';
 import { ImageUploadComponent } from '../../../shared/components/image-upload/image-upload.';
-import { COUNCIL_REGIONS, CouncilMember } from '../../../core/models/council-member.model';
+import { CouncilMember } from '../../../core/models/council-member.model';
 import { nameInitial } from '../../../core/utils/utils';
 import { COUNTRIES, Country } from '../../../core/data/countries.data';
 
@@ -33,7 +33,6 @@ export class AdminCouncilComponent implements OnInit {
   deleteTarget = signal<CouncilMember | null>(null);
 
   countries = COUNTRIES;
-  regions = COUNCIL_REGIONS;
   readonly bioMaxLength = 250;
   filteredCountries = signal<Country[]>(COUNTRIES);
   dropdownOpen = signal(false);
@@ -130,7 +129,6 @@ export class AdminCouncilComponent implements OnInit {
         name: this.form.name!.trim(),
         slug,
         role: this.form.role!.trim(),
-        region: this.form.region,
         practitioner: this.form.practitioner === true,
         dtph: this.form.dtph ?? 0,
         bio: this.form.bio?.trim() || '',
@@ -255,7 +253,6 @@ export class AdminCouncilComponent implements OnInit {
       name: '',
       slug: '',
       role: '',
-      region: undefined,
       practitioner: false,
       dtph: undefined,
       bio: '',

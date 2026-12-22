@@ -160,16 +160,6 @@
                     }
                 </div>
                 </div>
-    
-                <div class="col-md-6">
-                <label class="field-label" for="region">Region <span class="text-monochrome-300">(optional)</span></label>
-                <select id="region" class="form-control" [(ngModel)]="form.region" name="region">
-                    <option [ngValue]="undefined">Select region</option>
-                    @for (region of regions; track region) {
-                        <option [ngValue]="region">{{ region }}</option>
-                    }
-                </select>
-                </div>
 
                 <div class="col-12">
                 <label class="field-label" for="bio">Biography <span class="text-monochrome-300">(optional)</span></label>
