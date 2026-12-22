@@ -32,7 +32,12 @@ export class Subscribe {
       .subscribe(this.email)
       .pipe(finalize(() => (this.isLoading.set(false))))
       .subscribe({
-        next: () => {
+        next: (response) => {
+          // Mailchimp answers a refused address with a successful request and result: 'error'.
+          if ((response as { result?: string }).result !== 'success') {
+            this.showError("We couldn't add this email. It may already be subscribed. Please check it and try again.");
+            return;
+          }
           this.alertData.set({
             type: 'success',
             icon: 'check2',
@@ -40,14 +45,11 @@ export class Subscribe {
             body: "Welcome to the Digital Twin Leaders community. Follow us for upcoming insights, events, and member updates.",
           });
         },
-        error: () => {
-          this.alertData.set({
-            type: 'danger',
-            icon: 'x-lg',
-            title: 'Something went wrong!',
-            body: 'Please try again later.',
-          });
-        },
+        error: () => this.showError('Please try again later.'),
       });
+  }
+
+  private showError(body: string) {
+    this.alertData.set({ type: 'danger', icon: 'x-lg', title: 'Something went wrong!', body });
   }
 }
