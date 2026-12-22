@@ -40,7 +40,7 @@ export const MEMBER_QUOTES: MemberQuote[] = [
 export const MEMBERSHIP_FAQS: MembershipFaq[] = [
   {
     question: 'What does it take to be a member?',
-    answer: 'Nothing. You are a Council Member from the moment you join, and everything after that is a privilege rather than a duty.',
+    answer: 'There\'s no exam and no application. You join as a Council Member, and what grows after that is your listing: your project experience, the articles and interviews you publish, and the sessions you speak at.',
   },
   { question: 'What is Practitioner Status?', answer: 'DTL\'s own recognition for completing the Planner, and a record of the work behind it: the planning package you built, a certificate, and a badge on your profile. It is a practitioner credential rather than a formal accreditation, and we do not present it as one.' },
   { question: 'How do the seniority levels work?', answer: 'Seniority follows how long you have supported DTL. Each year you renew is a year you have helped keep the community running.' },
