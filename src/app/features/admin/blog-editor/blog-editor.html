@@ -203,6 +203,9 @@
                 <span class="cover-hint">16:9 · JPG/PNG · Max 400KB</span>
                 <input type="file" id="cover" accept="image/*" style="display:none" (change)="onCoverSelected($event)" />
                 </label>
+                <label class="field-label mt-2" for="coverUrl">Or paste a cover image URL</label>
+                <input type="url" id="coverUrl" class="form-control form-control-sm" placeholder="https://..."
+                    (change)="onCoverUrlEntered($event)" />
             }
             @if (coverError()) {
                 <div class="alert alert-danger mt-2 mb-0">{{ coverError() }}</div>

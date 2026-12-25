@@ -371,6 +371,19 @@ export class AdminBlogEditorComponent implements OnInit {
     }
   }
 
+  onCoverUrlEntered(e: Event) {
+    const url = (e.target as HTMLInputElement).value.trim();
+    if (!url) return;
+    if (!/^https:\/\/\S+$/i.test(url)) {
+      this.coverError.set('Enter a full image URL starting with https://');
+      return;
+    }
+    this.coverError.set('');
+    this.coverPreview.set(url);
+    this.form.patchValue({ coverImageBase64: '', coverImageUrl: url });
+    this.setCoverValidity();
+  }
+
   removeCover() {
     this.coverPreview.set('');
     this.form.patchValue({ coverImageBase64: '', coverImageUrl: '' });
